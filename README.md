@@ -19,6 +19,7 @@ I have had the great fortune to be involved with nearly every dimension of cyber
     * Course: Software Security & Secure Coding
     * Course: Windows Enterprise and Services Management
     * Course: Professional Prepation for Network Engineer and Cybersecurity
+    * Course: Network and System Security Audit
 * **Working**: Instructor and Security Specialist @ DE2Solution Co.,ltd. 
     * Course: Comptia Network+
     * Course: Palo Alto & Fortigate Next-generation Firewall
@@ -161,4 +162,4 @@ My **hobbies** include Playing Basketball, Running, Surf Skating and Reading boo
 * [EP.12 Inter VLAN (L3 Switch)](https://youtu.be/dxEkfXSKt8o)
 * [EP.13 CDP Protocol](https://youtu.be/qkgbYK6iKdQ)
 
-**Updated on ๒๕ ก.พ.๖๙**
+**Updated on ๓๐ พ.ย.๖๙**
