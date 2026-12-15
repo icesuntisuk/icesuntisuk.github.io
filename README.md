@@ -166,4 +166,4 @@ My **hobbies** include Playing Basketball, Running, Surf Skating and Reading boo
 * [QR Generator](https://icesuntisuk.github.io/MyApp/qrgen.html)
 * [NIST CSF 2.0 Assessment Tool](https://icesuntisuk.github.io/MyApp/nistcsf.html)
 
-**Updated on ๓๐ พ.ย.๖๙**
+**Updated on ๑๕ ธ.ค.๖๙**
