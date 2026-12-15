@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QR Code Generator — สร้าง QR Code ฟรี</title>
+  <meta name="description" content="สร้าง QR code จาก URL ได้ทันทีในเบราว์เซอร์ ไม่ต้องติดตั้งอะไรเพิ่มเติม" />
+
+  <!-- QR code library (client-side, โหลดผ่าน CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+
+  <!-- ฟอนต์ภาษาไทย (โหลดผ่าน CDN เหมือนกัน) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #6366f1;
+      --primary-dark: #4f46e5;
+      --primary-light: #a5b4fc;
+      --accent: #a855f7;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --bg-soft: #f8fafc;
+      --danger: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --success-border: #bbf7d0;
+      --radius: 14px;
+      --shadow: 0 25px 60px -15px rgba(79, 70, 229, 0.4);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    [hidden] { display: none !important; }
+
+    body {
+      font-family: 'Kanit', 'Sukhumvit Set', 'IBM Plex Sans Thai', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      min-height: 100vh;
+      background: linear-gradient(140deg, #4338ca 0%, #6d28d9 45%, #a21caf 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow-x: hidden;
+    }
+
+    /* ตกแต่งพื้นหลัง */
+    .bg-decor { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: 0.35; }
+    .blob-1 { width: 420px; height: 420px; background: #f59e0b; top: -120px; left: -100px; }
+    .blob-2 { width: 380px; height: 380px; background: #06b6d4; bottom: -140px; right: -80px; }
+    .blob-3 { width: 260px; height: 260px; background: #ec4899; top: 40%; left: 60%; }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 28px;
+      box-shadow: var(--shadow);
+      padding: 40px 36px 32px;
+      animation: rise 0.6s ease both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-header { text-align: center; margin-bottom: 28px; }
+
+    .logo {
+      width: 64px; height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 10px 24px -8px rgba(99, 102, 241, 0.6);
+    }
+    .logo svg { width: 34px; height: 34px; color: #fff; }
+
+    .app-header h1 { font-size: 26px; font-weight: 700; letter-spacing: 0.2px; }
+    .app-header p { color: var(--text-muted); font-size: 15px; margin-top: 4px; }
+
+    .form-label {
+      display: block;
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    .input-group { display: flex; gap: 10px; }
+    .input-wrap { position: relative; flex: 1; }
+    .input-icon {
+      position: absolute; left: 14px; top: 50%;
+      transform: translateY(-50%);
+      width: 18px; height: 18px;
+      color: #94a3b8;
+      pointer-events: none;
+    }
+
+    #urlInput {
+      width: 100%;
+      padding: 13px 14px 13px 42px;
+      font-family: inherit;
+      font-size: 15px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    #urlInput::placeholder { color: #a7b4c8; }
+    #urlInput:focus { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15); }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      font-family: inherit; font-weight: 600; font-size: 15px;
+      border: none; border-radius: var(--radius);
+      padding: 13px 22px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      box-shadow: 0 10px 24px -10px rgba(99, 102, 241, 0.7);
+    }
+    .btn-primary:hover { box-shadow: 0 14px 30px -10px rgba(99, 102, 241, 0.85); transform: translateY(-1px); }
+    .btn-primary svg { width: 18px; height: 18px; }
+
+    .feedback {
+      display: flex; align-items: flex-start; gap: 8px;
+      margin-top: 14px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .feedback svg { flex: none; width: 16px; height: 16px; margin-top: 2px; }
+    .feedback.error   { color: var(--danger);  background: var(--danger-bg);  border: 1px solid var(--danger-border); }
+    .feedback.success { color: var(--success); background: var(--success-bg); border: 1px solid var(--success-border); }
+
+    .qr-area { margin-top: 24px; }
+
+    .qr-box {
+      min-height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      border: 2px dashed #cbd5e1;
+      border-radius: 20px;
+      background: var(--bg-soft);
+      padding: 18px;
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .qr-box:not(.empty) { border-style: solid; border-color: var(--primary-light); background: #fff; }
+    #qrContainer canvas { border-radius: 10px; box-shadow: 0 6px 20px -8px rgba(15, 23, 42, 0.25); }
+
+    .qr-placeholder { text-align: center; color: var(--text-muted); }
+    .qr-placeholder .placeholder-icon { width: 56px; height: 56px; color: #b6c2d4; margin: 0 auto 12px; }
+    .qr-placeholder p { font-weight: 500; color: #475569; }
+    .qr-placeholder span { font-size: 13px; color: #94a3b8; }
+
+    .btn-download {
+      width: 100%;
+      margin-top: 16px;
+      color: var(--primary-dark);
+      background: #eef2ff;
+      border: 2px solid #c7d2fe;
+    }
+    .btn-download:hover { background: #e0e7ff; transform: translateY(-1px); }
+    .btn-download svg { width: 18px; height: 18px; }
+
+    .app-footer {
+      margin-top: 26px;
+      text-align: center;
+      color: #94a3b8;
+      font-size: 12.5px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 28px 20px 24px; }
+      .input-group { flex-direction: column; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- พื้นหลังตกแต่ง -->
+  <div class="bg-decor" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <main class="card">
+    <header class="app-header">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <path d="M14 14h3v3h-3z"/>
+          <path d="M18 18h3v3h-3z"/>
+        </svg>
+      </div>
+      <h1>QR Code Generator</h1>
+      <p>วาง URL ของคุณ แล้วสร้าง QR code ได้ทันที</p>
+    </header>
+
+    <form id="qrForm" novalidate>
+      <label class="form-label" for="urlInput">URL หรือลิงก์</label>
+      <div class="input-group">
+        <div class="input-wrap">
+          <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          <input type="text" id="urlInput" inputmode="url" placeholder="https://example.com/page" autocomplete="url" spellcheck="false" />
+        </div>
+        <button type="submit" id="generateBtn" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3l1.9 5.7L19 11l-5.1 2.3L12 19l-1.9-5.7L5 11l5.1-2.3z"/>
+          </svg>
+          Generate
+        </button>
+      </div>
+
+      <div aria-live="polite">
+        <p id="errorMsg" class="feedback error" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="errorText"></span>
+        </p>
+        <p id="successMsg" class="feedback success" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/>
+          </svg>
+          <span id="successText"></span>
+        </p>
+      </div>
+    </form>
+
+    <section class="qr-area" aria-live="polite">
+      <div id="qrContainer" class="qr-box empty">
+        <div class="qr-placeholder">
+          <svg class="placeholder-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1"/>
+            <rect x="14" y="3" width="7" height="7" rx="1"/>
+            <rect x="3" y="14" width="7" height="7" rx="1"/>
+            <path d="M14 14h3v3h-3z"/>
+            <path d="M17 17h4v4h-4z"/>
+          </svg>
+          <p>QR code จะปรากฏที่นี่</p>
+          <span>กรอก URL แล้วกดปุ่ม Generate หรือกด Enter</span>
+        </div>
+      </div>
+    </section>
+
+    <button type="button" id="downloadBtn" class="btn btn-download" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+        <polyline points="7 10 12 15 17 10"/>
+        <line x1="12" y1="15" x2="12" y2="3"/>
+      </svg>
+      ดาวน์โหลด PNG
+    </button>
+
+    <footer class="app-footer">
+      <p>สร้างและประมวลผลบนเบราว์เซอร์ของคุณเท่านั้น · ไม่มีการส่งข้อมูลไปยังเซิร์ฟเวอร์</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var form = document.getElementById('qrForm');
+      var input = document.getElementById('urlInput');
+      var errorMsg = document.getElementById('errorMsg');
+      var errorText = document.getElementById('errorText');
+      var successMsg = document.getElementById('successMsg');
+      var successText = document.getElementById('successText');
+      var qrContainer = document.getElementById('qrContainer');
+      var downloadBtn = document.getElementById('downloadBtn');
+
+      var QR_SIZE = 256;
+
+      /* ตรวจสอบว่า URL สมเหตุสมผล: ไม่ว่าง และมี protocol http/https */
+      function validateUrl(value) {
+        var trimmed = (value || '').trim();
+
+        if (!trimmed) {
+          return { valid: false, message: 'กรุณากรอก URL ที่ต้องการสร้าง QR code' };
+        }
+
+        if (!/^https?:\/\//i.test(trimmed)) {
+          return { valid: false, message: 'URL ต้องเริ่มต้นด้วย http:// หรือ https:// เช่น https://example.com' };
+        }
+
+        try {
+          var url = new URL(trimmed);
+          if (!url.hostname) {
+            return { valid: false, message: 'URL ไม่สมบูรณ์ กรุณาตรวจสอบอีกครั้ง' };
+          }
+          return { valid: true, value: trimmed };
+        } catch (err) {
+          return { valid: false, message: 'URL ไม่ถูกต้อง กรุณาตรวจสอบอีกครั้ง' };
+        }
+      }
+
+      function showError(message) {
+        errorText.textContent = message;
+        errorMsg.hidden = false;
+        successMsg.hidden = true;
+        downloadBtn.hidden = true;
+      }
+
+      function clearFeedback() {
+        errorMsg.hidden = true;
+        successMsg.hidden = true;
+      }
+
+      function handleGenerate(event) {
+        if (event) event.preventDefault();
+
+        if (typeof QRCode === 'undefined') {
+          showError('โหลดไลบรารี QR code ไม่สำเร็จ กรุณาตรวจสอบการเชื่อมต่ออินเทอร์เน็ต แล้วรีเฟรชหน้าเว็บ');
+          return;
+        }
+
+        var result = validateUrl(input.value);
+
+        if (!result.valid) {
+          showError(result.message);
+          return;
+        }
+
+        clearFeedback();
+
+        /* ล้างพื้นที่แสดงผลเดิม แล้วสร้าง QR code ใหม่ */
+        qrContainer.innerHTML = '';
+        qrContainer.classList.remove('empty');
+
+        new QRCode(qrContainer, {
+          text: result.value,
+          width: QR_SIZE,
+          height: QR_SIZE,
+          colorDark: '#1e293b',
+          colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.H
+        });
+
+        successText.textContent = 'สร้าง QR code สำเร็จแล้ว! กดปุ่มดาวน์โหลดเพื่อบันทึกเป็นไฟล์ PNG';
+        successMsg.hidden = false;
+        downloadBtn.hidden = false;
+      }
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function handleDownload() {
+        var canvas = qrContainer.querySelector('canvas');
+        if (!canvas) return;
+
+        var now = new Date();
+        var stamp =
+          now.getFullYear() +
+          pad(now.getMonth() + 1) +
+          pad(now.getDate()) + '-' +
+          pad(now.getHours()) +
+          pad(now.getMinutes()) +
+          pad(now.getSeconds());
+
+        var link = document.createElement('a');
+        link.download = 'qrcode-' + stamp + '.png';
+        link.href = canvas.toDataURL('image/png');
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+
+      /* Submit form รองรับทั้งคลิกปุ่ม Generate และกด Enter */
+      form.addEventListener('submit', handleGenerate);
+      downloadBtn.addEventListener('click', handleDownload);
+
+      /* ล้างข้อความแจ้งเตือนเมื่อผู้ใช้เริ่มพิมพ์แก้ใหม่ */
+      input.addEventListener('input', function () {
+        if (!errorMsg.hidden || !successMsg.hidden) clearFeedback();
+      });
+    })();
+  </script>
+</body>
+</html>
