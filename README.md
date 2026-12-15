@@ -1,15 +1,18 @@
-<div align="center">
+<p align="center">
   <img src="/img/ice2.png" width="220" alt="Maj. Suntisuk Thepthong (Ice)" />
+</p>
 
-  # Maj. Suntisuk Thepthong (Ice)
+<h1 align="center">Maj. Suntisuk Thepthong (Ice)</h1>
 
-  **Technical Officer @ Cyber Center (MOD) · Cybersecurity Instructor · Security Specialist**
+<p align="center">
+  <strong>Technical Officer @ Cyber Center (MOD) · Cybersecurity Instructor · Security Specialist</strong>
+</p>
 
-  [![Blog](https://img.shields.io/badge/Blog-icesuntisuk.blogspot.com-0A66C2?style=flat-square&logo=blogger&logoColor=white)](https://icesuntisuk.blogspot.com)
-  [![YouTube](https://img.shields.io/badge/YouTube-Ice%20Suntisuk-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://www.youtube.com/channel/UCRqn_pcffcnnyG6boG6aZow)
-  [![Facebook](https://img.shields.io/badge/Facebook-หมู่บ้านไอที-1877F2?style=flat-square&logo=facebook&logoColor=white)](https://www.facebook.com/itvill)
-
-</div>
+<p align="center">
+  <a href="https://icesuntisuk.blogspot.com"><img src="https://img.shields.io/badge/Blog-icesuntisuk.blogspot.com-0A66C2?style=flat-square&logo=blogger&logoColor=white" alt="Blog" /></a>
+  <a href="https://www.youtube.com/channel/UCRqn_pcffcnnyG6boG6aZow"><img src="https://img.shields.io/badge/YouTube-Ice%20Suntisuk-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube" /></a>
+  <a href="https://www.facebook.com/itvill"><img src="https://img.shields.io/badge/Facebook-%E0%B8%AB%E0%B8%A1%E0%B8%B9%E0%B9%88%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99%E0%B9%84%E0%B8%AD%E0%B8%97%E0%B8%B5-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook" /></a>
+</p>
 
 ---
 
@@ -21,19 +24,17 @@ I have had the great fortune to be involved with nearly every dimension of cyber
 
 ## Contents
 
-- [Maj. Suntisuk Thepthong (Ice)](#maj-suntisuk-thepthong-ice)
-  - [About Me](#about-me)
-  - [Contents](#contents)
-  - [Experience](#experience)
-  - [Education](#education)
-  - [Training](#training)
-  - [Certification](#certification)
-  - [Specialties](#specialties)
-  - [Hobbies](#hobbies)
-  - [Blog](#blog)
-  - [Landing to Icesuntisuk Knowledge Storage](#landing-to-icesuntisuk-knowledge-storage)
-  - [บทเรียนฟรี หัวข้อ เครือข่ายคอมพิวเตอร์ 101](#บทเรียนฟรี-หัวข้อ-เครือข่ายคอมพิวเตอร์-101)
-  - [Free App for All](#free-app-for-all)
+- [About Me](#about-me)
+- [Experience](#experience)
+- [Education](#education)
+- [Training](#training)
+- [Certification](#certification)
+- [Specialties](#specialties)
+- [Hobbies](#hobbies)
+- [Blog](#blog)
+- [Landing to Icesuntisuk Knowledge Storage](#landing-to-icesuntisuk-knowledge-storage)
+- [บทเรียนฟรี หัวข้อ เครือข่ายคอมพิวเตอร์ 101](#บทเรียนฟรี-หัวข้อ-เครือข่ายคอมพิวเตอร์-101)
+- [Free App for All](#free-app-for-all)
 
 ## Experience
 
@@ -191,8 +192,4 @@ My **hobbies** include Playing Basketball, Running, Surf Skating and Reading boo
 
 ---
 
-<div align="center">
-
-**Updated on ๑๕ ธ.ค.๖๙**
-
-</div>
+<p align="center"><strong>Updated on ๑๕ ธ.ค.๖๙</strong></p>
