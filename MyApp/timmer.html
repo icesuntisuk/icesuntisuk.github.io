@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Activity Timer — นาฬิกาจับเวลากิจกรรม</title>
+  <meta name="description" content="นาฬิกาจับเวลา Stopwatch / Countdown สำหรับกิจกรรมและเกม พร้อมน้องแมววิ่งน่ารัก ๆ">
+  <style>
+/* =========================================
+   Activity Timer — Cute Single Page Theme
+   ========================================= */
+
+:root {
+  /* Light pastel palette */
+  --bg-1: #fffaf5;
+  --bg-2: #ffffff;
+  --bg-3: #fff3e8;
+
+  /* Vibrant accents */
+  --accent: #f97316;
+  --accent-2: #ec4899;
+  --accent-3: #8b5cf6;
+
+  --danger: #dc2626;
+  --success: #16a34a;
+
+  /* Text */
+  --text: #3f2a1d;
+  --text-muted: #7c6a5d;
+  --text-subtle: #a8998f;
+
+  /* Surfaces */
+  --card-bg: rgba(255, 255, 255, 0.88);
+  --card-border: rgba(255, 255, 255, 0.75);
+  --surface: rgba(255, 247, 237, 0.85);
+  --surface-border: rgba(253, 186, 116, 0.35);
+
+  --shadow: 0 20px 50px rgba(120, 53, 15, 0.10);
+  --shadow-lg: 0 30px 80px rgba(120, 53, 15, 0.14);
+  --shadow-accent: 0 12px 36px rgba(249, 115, 22, 0.22);
+
+  --radius: 24px;
+  --radius-sm: 12px;
+
+  --font-display: ui-monospace, 'SF Mono', Menlo, Monaco, 'Cascadia Mono', 'Segoe UI Mono', monospace;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans Thai', 'Sukhumvit Set', 'Kanit', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background:
+    radial-gradient(circle at 12% 16%, rgba(251, 191, 36, 0.18) 0%, transparent 30%),
+    radial-gradient(circle at 88% 84%, rgba(244, 114, 182, 0.14) 0%, transparent 32%),
+    radial-gradient(circle at 50% 0%, rgba(253, 230, 138, 0.35) 0%, transparent 35%),
+    linear-gradient(180deg, #fffaf5 0%, #fff1e6 100%);
+  background-attachment: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(16px, 4vw, 48px);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Floating paw decorations */
+body::before,
+body::after {
+  content: '🐾';
+  position: fixed;
+  font-size: 2rem;
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+body::before {
+  top: 8%;
+  left: 5%;
+  transform: rotate(-20deg);
+}
+body::after {
+  bottom: 10%;
+  right: 6%;
+  transform: rotate(25deg);
+  font-size: 2.6rem;
+}
+
+.app {
+  width: min(820px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Header */
+.app-header {
+  text-align: center;
+}
+
+.app-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 5.5vw, 2.7rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text);
+  flex-wrap: wrap;
+}
+
+.app-title-text {
+  background: linear-gradient(90deg, #f97316, #ec4899);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgba(249, 115, 22, 0.15));
+}
+
+.app-icon {
+  filter: drop-shadow(0 2px 5px rgba(249, 115, 22, 0.2));
+}
+
+.app-subtitle {
+  margin: 8px 0 0;
+  color: var(--text-muted);
+  font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+  font-weight: 500;
+}
+
+/* Mode tabs */
+.mode-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.mode-tab {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.mode-tab:hover {
+  color: var(--text);
+  background: rgba(249, 115, 22, 0.06);
+}
+
+.mode-tab.is-active {
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #fb7185);
+  box-shadow: var(--shadow-accent);
+}
+
+.mode-tab.is-active .tab-icon {
+  color: #fff;
+}
+
+.tab-icon {
+  width: 22px;
+  height: 22px;
+  color: currentColor;
+}
+
+/* Main card */
+.timer-card {
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.timer-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(251, 191, 36, 0.10), transparent 42%),
+    linear-gradient(225deg, rgba(244, 114, 182, 0.07), transparent 42%);
+  pointer-events: none;
+}
+
+.panel {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  padding: clamp(24px, 5vw, 44px);
+  position: relative;
+  z-index: 1;
+}
+
+.panel.is-active {
+  display: flex;
+}
+
+/* Time display */
+.time-display {
+  font-family: var(--font-display);
+  font-size: calc(1.8rem + 6vw);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.05em;
+  padding-left: 0.05em;
+  line-height: 0.95;
+  text-align: center;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+@supports (font-size: clamp(1rem, 1vw, 1rem)) {
+  .time-display {
+    font-size: clamp(2.5rem, 12.5vw, 6.8rem);
+  }
+}
+
+#sw-display,
+#cd-display {
+  color: #4a2f22;
+  text-shadow: 0 2px 10px rgba(249, 115, 22, 0.10);
+}
+
+.time-ms {
+  font-size: 0.55em;
+  opacity: 0.82;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+/* =========================
+   CAT TRACK
+   ========================= */
+.cat-track {
+  width: min(100%, 640px);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff7ed 100%);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.9);
+}
+
+.cat-track-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.cat-track-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  background: rgba(251, 191, 36, 0.16);
+  color: #b45309;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.cat-lane {
+  position: relative;
+  height: 74px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, #dbeafe 0%, #eff6ff 45%, #d9f99d 45%, #bbf7d0 100%);
+  overflow: hidden;
+  border: 1px solid rgba(134, 239, 172, 0.6);
+}
+
+/* little clouds */
+.cat-lane::before,
+.cat-lane::after {
+  content: '';
+  position: absolute;
+  background: rgba(255,255,255,0.75);
+  border-radius: 999px;
+}
+.cat-lane::before {
+  width: 54px;
+  height: 18px;
+  top: 10px;
+  left: 12%;
+  box-shadow: 18px 4px 0 -2px rgba(255,255,255,0.7);
+}
+.cat-lane::after {
+  width: 42px;
+  height: 14px;
+  top: 16px;
+  right: 18%;
+  box-shadow: 14px 3px 0 -2px rgba(255,255,255,0.7);
+}
+
+.cat-ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 24px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(34, 197, 94, 0.18) 0px,
+      rgba(34, 197, 94, 0.18) 18px,
+      rgba(34, 197, 94, 0.08) 18px,
+      rgba(34, 197, 94, 0.08) 36px
+    );
+  border-top: 2px dashed rgba(74, 222, 128, 0.7);
+}
+
+.cat-finish {
+  position: absolute;
+  right: 10px;
+  bottom: 20px;
+  font-size: 1.4rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.12));
+  z-index: 1;
+}
+
+.cat-runner {
+  position: absolute;
+  left: 0;
+  bottom: 16px;
+  width: 72px;
+  height: 56px;
+  transform: translateX(0px);
+  transition: transform 0.12s linear;
+  z-index: 2;
+  will-change: transform;
+}
+
+.cat-sprite {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.cat-emoji {
+  position: absolute;
+  left: 6px;
+  bottom: 0;
+  font-size: 2.8rem;
+  line-height: 1;
+  transform-origin: 50% 85%;
+  filter: drop-shadow(0 4px 4px rgba(63, 42, 29, 0.18));
+  user-select: none;
+}
+
+/* running bob */
+.cat-track.is-running .cat-emoji {
+  animation: catBob var(--cat-bob-duration, 0.35s) infinite ease-in-out;
+}
+
+/* urgent = faster bob */
+.cat-track.is-urgent .cat-emoji {
+  animation-duration: 0.16s;
+}
+
+.cat-track.is-paused .cat-emoji {
+  animation: none;
+  transform: rotate(0deg);
+}
+
+/* little speed lines */
+.cat-speedlines {
+  position: absolute;
+  left: -10px;
+  bottom: 18px;
+  font-size: 0.9rem;
+  color: rgba(249, 115, 22, 0);
+  font-weight: 900;
+  letter-spacing: -2px;
+  transition: color 0.2s ease;
+}
+.cat-track.is-running .cat-speedlines {
+  color: rgba(249, 115, 22, 0.45);
+}
+.cat-track.is-urgent .cat-speedlines {
+  color: rgba(220, 38, 38, 0.7);
+  animation: speedPulse 0.25s infinite alternate;
+}
+
+@keyframes catBob {
+  0%   { transform: translateY(0) rotate(-2deg); }
+  25%  { transform: translateY(-5px) rotate(2deg); }
+  50%  { transform: translateY(0) rotate(3deg); }
+  75%  { transform: translateY(-3px) rotate(-2deg); }
+  100% { transform: translateY(0) rotate(-2deg); }
+}
+
+@keyframes speedPulse {
+  from { transform: translateX(0); opacity: 0.6; }
+  to   { transform: translateX(-4px); opacity: 1; }
+}
+
+.cat-label {
+  text-align: center;
+  font-size: 0.92rem;
+  color: #9a5b3a;
+  font-weight: 700;
+  min-height: 1.35em;
+}
+
+/* Paw trail */
+.cat-paws {
+  position: absolute;
+  left: 10px;
+  right: 50px;
+  bottom: 5px;
+  height: 14px;
+  font-size: 10px;
+  letter-spacing: 10px;
+  color: rgba(120, 80, 50, 0.18);
+  overflow: hidden;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  width: 100%;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  padding: 13px 24px;
+  font-family: inherit;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(2px) scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, #f97316, #fb7185);
+  box-shadow: 0 12px 36px rgba(249, 115, 22, 0.28);
+}
+
+.btn-primary:hover:not(:disabled) {
+  box-shadow: 0 16px 44px rgba(249, 115, 22, 0.35);
+  filter: brightness(1.05);
+}
+
+.btn-secondary {
+  color: #fff;
+  background: linear-gradient(135deg, #8b5cf6, #a78bfa);
+  box-shadow: 0 12px 36px rgba(139, 92, 246, 0.24);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  box-shadow: 0 16px 44px rgba(139, 92, 246, 0.32);
+  filter: brightness(1.06);
+}
+
+.btn-ghost {
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--surface-border);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: #fff7ed;
+}
+
+.btn-icon {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+/* Laps */
+.laps-section {
+  width: 100%;
+  max-height: 280px;
+  overflow-y: auto;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+}
+
+.laps-header,
+.lap-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 1fr;
+  gap: 14px;
+  text-align: right;
+  padding: 9px 12px;
+  font-size: 1rem;
+}
+
+.laps-header {
+  color: var(--text-muted);
+  font-weight: 700;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.lap-row {
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  border-bottom: 1px solid rgba(120, 53, 15, 0.06);
+}
+
+.lap-row:last-child {
+  border-bottom: none;
+}
+
+.lap-number {
+  text-align: left;
+  color: #ea580c;
+  font-weight: 800;
+}
+
+/* Countdown progress ring */
+.progress-ring {
+  position: relative;
+  width: 82vw;
+  max-width: 480px;
+  height: 82vw;
+  max-height: 480px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ring-svg {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.ring-track,
+.ring-progress {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+
+.ring-track {
+  stroke: rgba(120, 53, 15, 0.10);
+}
+
+.ring-progress {
+  stroke: #fb7185;
+  stroke-dasharray: 628.3185;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 0.15s linear, stroke 0.3s ease;
+  filter: drop-shadow(0 0 8px rgba(251, 113, 133, 0.25));
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+#cd-display {
+  font-size: calc(1.5rem + 5vw);
+}
+
+@supports (font-size: clamp(1rem, 1vw, 1rem)) {
+  #cd-display {
+    font-size: clamp(2.1rem, 10.5vw, 4rem);
+  }
+}
+
+.cd-status {
+  margin-top: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  min-height: 1.5em;
+}
+
+/* Countdown inputs */
+.cd-inputs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+.input-label {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.input-field {
+  width: clamp(64px, 19vw, 100px);
+  height: 62px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  outline: none;
+  box-shadow: 0 2px 6px rgba(120, 53, 15, 0.04);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+@supports not (width: clamp(1px, 1vw, 2px)) {
+  .input-field {
+    width: 19vw;
+    min-width: 64px;
+    max-width: 100px;
+  }
+}
+
+.input-field:focus {
+  border-color: #fb923c;
+  box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.15);
+}
+
+.input-field:disabled {
+  opacity: 0.45;
+  background: #fff7ed;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.input-sep {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 800;
+  color: #fdba74;
+  padding-bottom: 12px;
+}
+
+/* Presets */
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.presets-label {
+  width: 100%;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.chip {
+  padding: 9px 16px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  background: var(--bg-2);
+  border: 1px solid var(--surface-border);
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(120, 53, 15, 0.04);
+  transition: all 0.2s ease;
+}
+
+.chip:hover {
+  background: rgba(251, 146, 60, 0.10);
+  border-color: rgba(251, 146, 60, 0.45);
+  transform: translateY(-1px);
+}
+
+.chip:active {
+  transform: translateY(1px);
+}
+
+/* Footer */
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 17px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--bg-2);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(120, 53, 15, 0.04);
+  transition: all 0.2s ease;
+}
+
+.icon-btn:hover {
+  color: var(--text);
+  background: #fff7ed;
+}
+
+.icon-btn[aria-pressed='true'] {
+  color: #ea580c;
+  border-color: rgba(251, 146, 60, 0.45);
+  background: rgba(251, 146, 60, 0.10);
+}
+
+.icon-btn-svg {
+  width: 22px;
+  height: 22px;
+}
+
+.hint {
+  width: 100%;
+  text-align: center;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Time-up animation */
+.time-up .timer-card {
+  animation: shake 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  border-color: rgba(220, 38, 38, 0.35);
+  box-shadow:
+    0 0 0 4px rgba(251, 113, 133, 0.16),
+    0 24px 60px rgba(251, 113, 133, 0.18);
+}
+
+.time-up .ring-progress {
+  stroke: var(--danger);
+  filter: drop-shadow(0 0 16px rgba(220, 38, 38, 0.45));
+}
+
+.time-up #cd-display,
+.time-up .cd-status {
+  color: var(--danger);
+  text-shadow: 0 0 18px rgba(220, 38, 38, 0.18);
+  animation: flashText 0.7s infinite alternate;
+}
+
+@keyframes shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+@keyframes flashText {
+  from { opacity: 1; }
+  to { opacity: 0.5; }
+}
+
+/* Focus visible */
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(251, 146, 60, 0.35);
+  outline-offset: 2px;
+}
+
+/* Fullscreen */
+.app:fullscreen,
+.app:-webkit-full-screen {
+  width: 100vw;
+  min-height: 100vh;
+  height: auto;
+  overflow-y: auto;
+  padding: clamp(24px, 5vmin, 64px);
+  justify-content: center;
+  background: #fffaf5;
+}
+
+.app:fullscreen .time-display,
+.app:-webkit-full-screen .time-display {
+  font-size: calc(2rem + 8vmin);
+}
+
+@supports (font-size: clamp(1rem, 1vw, 1rem)) {
+  .app:fullscreen .time-display,
+  .app:-webkit-full-screen .time-display {
+    font-size: clamp(2.8rem, 14.5vmin, 12rem);
+  }
+}
+
+.app:fullscreen #cd-display,
+.app:-webkit-full-screen #cd-display {
+  font-size: calc(2rem + 6vmin);
+}
+
+@supports (font-size: clamp(1rem, 1vw, 1rem)) {
+  .app:fullscreen #cd-display,
+  .app:-webkit-full-screen #cd-display {
+    font-size: clamp(2.6rem, 12vmin, 10rem);
+  }
+}
+
+.app:fullscreen .progress-ring,
+.app:-webkit-full-screen .progress-ring {
+  width: 68vmin;
+  max-width: 500px;
+  height: 68vmin;
+  max-height: 500px;
+}
+
+.app:fullscreen .cat-track,
+.app:-webkit-full-screen .cat-track {
+  max-width: 760px;
+}
+
+/* Mobile adjustments */
+@media (max-width: 520px) {
+  body {
+    padding: 12px;
+  }
+
+  .mode-tab {
+    font-size: 0.9rem;
+    padding: 11px 12px;
+  }
+
+  .btn {
+    flex: 1 1 44%;
+    padding: 12px 16px;
+  }
+
+  .progress-ring {
+    width: 86vw;
+    max-width: 340px;
+    height: 86vw;
+    max-height: 340px;
+  }
+
+  .laps-header,
+  .lap-row {
+    grid-template-columns: 40px 1fr 1fr;
+    font-size: 0.9rem;
+  }
+
+  .input-sep {
+    font-size: 1.7rem;
+    padding-bottom: 10px;
+  }
+
+  .cat-lane {
+    height: 68px;
+  }
+
+  .cat-emoji {
+    font-size: 2.4rem;
+  }
+}
+
+@media (max-width: 360px) {
+  .btn {
+    flex: 1 1 100%;
+  }
+
+  .cd-inputs {
+    gap: 3px;
+  }
+
+  .input-field {
+    width: 62px;
+    height: 54px;
+    font-size: 1.25rem;
+  }
+
+  .input-sep {
+    font-size: 1.5rem;
+    padding-bottom: 8px;
+  }
+}
+
+/* Utility */
+[hidden] {
+  display: none !important;
+}
+  </style>
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="app-header">
+      <h1 class="app-title">
+        <span class="app-icon" aria-hidden="true">⏱️</span>
+        <span class="app-title-text">Activity Timer</span>
+        <span class="app-icon" aria-hidden="true">🐾</span>
+      </h1>
+      <p class="app-subtitle">นาฬิกาจับเวลาสำหรับกิจกรรมและเกม — มีน้องแมวคอยวิ่งเป็นเพื่อน!</p>
+    </header>
+
+    <nav class="mode-tabs" role="tablist" aria-label="เลือกโหมด">
+      <button
+        class="mode-tab is-active"
+        role="tab"
+        id="tab-stopwatch"
+        aria-selected="true"
+        aria-controls="panel-stopwatch"
+        data-mode="stopwatch"
+      >
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 9v4l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <path d="M15 3h-6M12 3v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        จับเวลา
+      </button>
+      <button
+        class="mode-tab"
+        role="tab"
+        id="tab-countdown"
+        aria-selected="false"
+        aria-controls="panel-countdown"
+        data-mode="countdown"
+      >
+        <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 22h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2V2h-2v2H9V2H7v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2z" fill="none" stroke="currentColor" stroke-width="2"/>
+          <path d="M12 7v6l4 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        นับถอยหลัง
+      </button>
+    </nav>
+
+    <main class="timer-card">
+      <!-- Stopwatch Panel -->
+      <section
+        id="panel-stopwatch"
+        class="panel is-active"
+        role="tabpanel"
+        aria-labelledby="tab-stopwatch"
+      >
+        <div class="time-display" id="sw-display" aria-live="polite">00:00:00.000</div>
+
+        <div class="cat-track" id="sw-cat-track" aria-hidden="true">
+          <div class="cat-track-top">
+            <span>🐾 น้องแมวนักวิ่ง</span>
+            <span class="cat-track-badge" id="sw-cat-badge">พร้อมลุย!</span>
+          </div>
+          <div class="cat-lane" id="sw-lane">
+            <div class="cat-paws">🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾</div>
+            <div class="cat-runner" id="sw-cat">
+              <div class="cat-sprite">
+                <span class="cat-speedlines">〰〰</span>
+                <span class="cat-emoji" id="sw-cat-emoji">🐱</span>
+              </div>
+            </div>
+            <div class="cat-ground"></div>
+            <div class="cat-finish">🏁</div>
+          </div>
+          <div class="cat-label" id="sw-cat-label">กดเริ่มแล้วน้องแมวจะวิ่งไปด้วยนะ!</div>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="sw-start" type="button">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            เริ่ม
+          </button>
+          <button class="btn btn-secondary" id="sw-pause" type="button" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"/></svg>
+            หยุดชั่วคราว
+          </button>
+          <button class="btn btn-ghost" id="sw-reset" type="button">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" fill="currentColor"/></svg>
+            รีเซ็ต
+          </button>
+          <button class="btn btn-ghost" id="sw-lap" type="button" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L12 14.17l4.59-4.58L18 11l-6 6z" fill="currentColor"/></svg>
+            บันทึกรอบ
+          </button>
+        </div>
+
+        <div class="laps-section" id="sw-laps-section" hidden>
+          <div class="laps-header">
+            <span>รอบ</span>
+            <span>เวลารอบ</span>
+            <span>เวลาสะสม</span>
+          </div>
+          <ol class="laps-list" id="sw-laps-list"></ol>
+        </div>
+      </section>
+
+      <!-- Countdown Panel -->
+      <section
+        id="panel-countdown"
+        class="panel"
+        role="tabpanel"
+        aria-labelledby="tab-countdown"
+        hidden
+      >
+        <div class="progress-ring" aria-hidden="true">
+          <svg class="ring-svg" viewBox="0 0 240 240">
+            <circle class="ring-track" cx="120" cy="120" r="100"/>
+            <circle class="ring-progress" id="cd-ring" cx="120" cy="120" r="100"/>
+          </svg>
+          <div class="ring-center">
+            <div class="time-display" id="cd-display">00:00:00</div>
+            <div class="cd-status" id="cd-status">พร้อมนับถอยหลัง</div>
+          </div>
+        </div>
+
+        <div class="cat-track" id="cd-cat-track" aria-hidden="true">
+          <div class="cat-track-top">
+            <span>🐾 น้องแมววิ่งแข่งเวลา</span>
+            <span class="cat-track-badge" id="cd-cat-badge">รอออกตัว...</span>
+          </div>
+          <div class="cat-lane" id="cd-lane">
+            <div class="cat-paws">🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾 🐾</div>
+            <div class="cat-runner" id="cd-cat">
+              <div class="cat-sprite">
+                <span class="cat-speedlines">〰〰</span>
+                <span class="cat-emoji" id="cd-cat-emoji">😺</span>
+              </div>
+            </div>
+            <div class="cat-ground"></div>
+            <div class="cat-finish">🏁</div>
+          </div>
+          <div class="cat-label" id="cd-cat-label">ตั้งเวลาแล้วกดเริ่ม น้องแมวจะวิ่งไปถึงเส้นชัย!</div>
+        </div>
+
+        <div class="cd-inputs" id="cd-inputs">
+          <label class="input-group">
+            <span class="input-label">ชั่วโมง</span>
+            <input class="input-field" id="cd-h" type="number" min="0" max="99" value="0" inputmode="numeric">
+          </label>
+          <span class="input-sep">:</span>
+          <label class="input-group">
+            <span class="input-label">นาที</span>
+            <input class="input-field" id="cd-m" type="number" min="0" max="59" value="1" inputmode="numeric">
+          </label>
+          <span class="input-sep">:</span>
+          <label class="input-group">
+            <span class="input-label">วินาที</span>
+            <input class="input-field" id="cd-s" type="number" min="0" max="59" value="0" inputmode="numeric">
+          </label>
+        </div>
+
+        <div class="presets">
+          <span class="presets-label">ตั้งค่าเร็ว:</span>
+          <button class="chip" data-sec="30" type="button">30 วิ</button>
+          <button class="chip" data-sec="60" type="button">1 นาที</button>
+          <button class="chip" data-sec="180" type="button">3 นาที</button>
+          <button class="chip" data-sec="300" type="button">5 นาที</button>
+          <button class="chip" data-sec="600" type="button">10 นาที</button>
+          <button class="chip" data-sec="900" type="button">15 นาที</button>
+          <button class="chip" data-sec="1500" type="button">25 นาที</button>
+        </div>
+
+        <div class="controls">
+          <button class="btn btn-primary" id="cd-start" type="button">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+            เริ่ม
+          </button>
+          <button class="btn btn-secondary" id="cd-pause" type="button" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h4v16H6zm8 0h4v16h-4z" fill="currentColor"/></svg>
+            หยุดชั่วคราว
+          </button>
+          <button class="btn btn-ghost" id="cd-reset" type="button">
+            <svg class="btn-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z" fill="currentColor"/></svg>
+            รีเซ็ต
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <button class="icon-btn" id="btn-sound" type="button" aria-pressed="true" title="เปิด/ปิดเสียง (S)">
+        <svg class="icon-btn-svg" id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 9v6h4l5 5V4L7 9H3z" fill="currentColor"/>
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" fill="currentColor"/>
+          <path d="M14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/>
+        </svg>
+        <svg class="icon-btn-svg" id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+          <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12s-.37-2.91-1.03-4.15l-1.51 1.51c.34.82.54 1.7.54 2.64zM3.27 3L2 4.27 7.73 10H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73 3.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/>
+        </svg>
+        <span class="icon-btn-text">เสียง</span>
+      </button>
+
+      <button class="icon-btn" id="btn-fullscreen" type="button" title="ขยายเต็มจอ (F)">
+        <svg class="icon-btn-svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z" fill="currentColor"/>
+        </svg>
+        <span class="icon-btn-text">เต็มจอ</span>
+      </button>
+
+      <div class="hint">Space=เริ่ม/หยุด · L=บันทึกรอบ · R=รีเซ็ต · F=เต็มจอ · S=เสียง</div>
+    </footer>
+  </div>
+
+  <script>
+/*
+ * Activity Timer — Single-page frontend logic
+ * No modules, no CDN, no external assets.
+ * Uses performance.now() to keep drift low.
+ * Includes a cute cat runner animation.
+ */
+'use strict';
+
+/* ---------- DOM refs ---------- */
+const appEl = document.getElementById('app');
+const tabButtons = document.querySelectorAll('.mode-tab');
+const panels = document.querySelectorAll('.panel');
+
+const sw = {
+  display: document.getElementById('sw-display'),
+  start: document.getElementById('sw-start'),
+  pause: document.getElementById('sw-pause'),
+  reset: document.getElementById('sw-reset'),
+  lap: document.getElementById('sw-lap'),
+  lapsSection: document.getElementById('sw-laps-section'),
+  lapsList: document.getElementById('sw-laps-list'),
+  catTrack: document.getElementById('sw-cat-track'),
+  lane: document.getElementById('sw-lane'),
+  cat: document.getElementById('sw-cat'),
+  catEmoji: document.getElementById('sw-cat-emoji'),
+  catLabel: document.getElementById('sw-cat-label'),
+  catBadge: document.getElementById('sw-cat-badge'),
+};
+
+const cd = {
+  display: document.getElementById('cd-display'),
+  ring: document.getElementById('cd-ring'),
+  status: document.getElementById('cd-status'),
+  inputs: document.getElementById('cd-inputs'),
+  h: document.getElementById('cd-h'),
+  m: document.getElementById('cd-m'),
+  s: document.getElementById('cd-s'),
+  start: document.getElementById('cd-start'),
+  pause: document.getElementById('cd-pause'),
+  reset: document.getElementById('cd-reset'),
+  presetButtons: document.querySelectorAll('.chip'),
+  catTrack: document.getElementById('cd-cat-track'),
+  lane: document.getElementById('cd-lane'),
+  cat: document.getElementById('cd-cat'),
+  catEmoji: document.getElementById('cd-cat-emoji'),
+  catLabel: document.getElementById('cd-cat-label'),
+  catBadge: document.getElementById('cd-cat-badge'),
+};
+
+const btnSound = document.getElementById('btn-sound');
+const iconSoundOn = document.getElementById('icon-sound-on');
+const iconSoundOff = document.getElementById('icon-sound-off');
+const btnFullscreen = document.getElementById('btn-fullscreen');
+
+/* ---------- Constants ---------- */
+const RING_CIRCUMFERENCE = 2 * Math.PI * 100; // r=100
+const TICK_MS = 50;                            // UI refresh rate
+
+/* ---------- State ---------- */
+const state = {
+  mode: 'stopwatch',          // 'stopwatch' | 'countdown'
+  soundEnabled: true,
+  audioCtx: null,             // lazy init on user gesture
+
+  stopwatch: {
+    running: false,
+    startTime: 0,             // performance.now() when started
+    elapsed: 0,               // ms accumulated before current run
+    lastTickBase: 0,          // elapsed before current run segment
+    laps: [],                 // { lap, split }
+    intervalId: null,
+    lastLapTime: 0,
+  },
+
+  countdown: {
+    running: false,
+    startTime: 0,             // performance.now() when started
+    duration: 0,              // total ms for this run
+    remaining: 0,             // ms left when paused / current
+    finished: false,
+    intervalId: null,
+  },
+};
+
+/* ---------- Helpers ---------- */
+function pad(n, len = 2) {
+  return String(Math.floor(n)).padStart(len, '0');
+}
+
+function formatMs(ms, showMs = true) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const millis = Math.floor(ms % 1000);
+  const base = `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`;
+  return showMs ? `${base}<span class="time-ms">.${pad(millis, 3)}</span>` : base;
+}
+
+function formatMsShort(ms) {
+  const totalSeconds = Math.floor(ms / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+  const millis = Math.floor(ms % 1000);
+  return `${pad(hours)}:${pad(minutes)}:${pad(seconds)}.${pad(millis, 3)}`;
+}
+
+function clampInput(el) {
+  const val = parseInt(el.value, 10) || 0;
+  const min = parseInt(el.min, 10);
+  const max = parseInt(el.max, 10);
+  el.value = Math.max(min, Math.min(max, val));
+}
+
+function getInputMs() {
+  const h = parseInt(cd.h.value, 10) || 0;
+  const m = parseInt(cd.m.value, 10) || 0;
+  const s = parseInt(cd.s.value, 10) || 0;
+  return ((h * 3600) + (m * 60) + s) * 1000;
+}
+
+function setInputMs(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const h = Math.floor(totalSeconds / 3600);
+  const m = Math.floor((totalSeconds % 3600) / 60);
+  const s = totalSeconds % 60;
+  cd.h.value = h;
+  cd.m.value = m;
+  cd.s.value = s;
+}
+
+/* ---------- Audio (Web Audio API only) ---------- */
+function initAudio() {
+  if (state.audioCtx) return;
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  state.audioCtx = new AudioContext();
+}
+
+function ensureAudioResumed() {
+  if (!state.audioCtx) initAudio();
+  if (state.audioCtx && state.audioCtx.state === 'suspended') {
+    state.audioCtx.resume().catch(() => {});
+  }
+}
+
+function playBeep(frequency = 880, duration = 0.18, type = 'sine', when = 0) {
+  if (!state.soundEnabled || !state.audioCtx) return;
+  const ctx = state.audioCtx;
+  const t = ctx.currentTime + when;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = type;
+  osc.frequency.setValueAtTime(frequency, t);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.25, t + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + duration + 0.05);
+}
+
+function playTimeUpAlarm() {
+  if (!state.soundEnabled) return;
+  ensureAudioResumed();
+  playBeep(880, 0.22, 'sine', 0.0);
+  playBeep(1100, 0.22, 'sine', 0.28);
+  playBeep(1320, 0.35, 'square', 0.56);
+}
+
+/* ---------- Cat runner ---------- */
+function getLaneTravel(laneEl, catEl) {
+  const laneWidth = laneEl.clientWidth;
+  const catWidth = catEl.offsetWidth || 72;
+  // leave room for finish flag area on the right
+  return Math.max(0, laneWidth - catWidth - 44);
+}
+
+function setCatPosition(catEl, x) {
+  catEl.style.transform = `translateX(${Math.max(0, x)}px)`;
+}
+
+function setCatMood(trackEl, emojiEl, opts) {
+  const { running, paused, urgent, finished } = opts;
+  trackEl.classList.toggle('is-running', !!running);
+  trackEl.classList.toggle('is-paused', !!paused);
+  trackEl.classList.toggle('is-urgent', !!urgent);
+
+  if (finished) {
+    emojiEl.textContent = '😻';
+  } else if (urgent) {
+    emojiEl.textContent = '🙀';
+  } else if (running) {
+    emojiEl.textContent = '🐱';
+  } else if (paused) {
+    emojiEl.textContent = '😺';
+  } else {
+    emojiEl.textContent = '😺';
+  }
+}
+
+function updateStopwatchCat() {
+  const travel = getLaneTravel(sw.lane, sw.cat);
+  const elapsed = state.stopwatch.elapsed;
+  const running = state.stopwatch.running;
+
+  // Loop back and forth every 6 seconds of elapsed time for a playful run.
+  const cycleMs = 6000;
+  const t = (elapsed % cycleMs) / cycleMs; // 0..1
+  const pingPong = t < 0.5 ? (t * 2) : (2 - t * 2); // 0..1..0
+  const x = pingPong * travel;
+  setCatPosition(sw.cat, x);
+
+  // face direction by flipping emoji
+  const goingRight = t < 0.5;
+  sw.catEmoji.style.transform = goingRight ? 'scaleX(1)' : 'scaleX(-1)';
+
+  if (running) {
+    setCatMood(sw.catTrack, sw.catEmoji, { running: true });
+    sw.catBadge.textContent = 'กำลังวิ่ง!';
+    sw.catLabel.textContent = 'น้องแมวกำลังวิ่งเคียงคู่กับเวลาอยู่ 🐾';
+  } else if (elapsed > 0) {
+    setCatMood(sw.catTrack, sw.catEmoji, { paused: true });
+    sw.catBadge.textContent = 'พักหายใจ';
+    sw.catLabel.textContent = 'น้องแมวพักแป๊บ กดเริ่มเพื่อวิ่งต่อ!';
+  } else {
+    setCatMood(sw.catTrack, sw.catEmoji, {});
+    sw.catEmoji.style.transform = 'scaleX(1)';
+    sw.catBadge.textContent = 'พร้อมลุย!';
+    sw.catLabel.textContent = 'กดเริ่มแล้วน้องแมวจะวิ่งไปด้วยนะ!';
+    setCatPosition(sw.cat, 0);
+  }
+}
+
+function updateCountdownCat() {
+  const travel = getLaneTravel(cd.lane, cd.cat);
+  const duration = state.countdown.duration;
+  const remaining = Math.max(0, state.countdown.remaining);
+  const running = state.countdown.running;
+  const finished = state.countdown.finished;
+
+  let progress = 0;
+  if (duration > 0) {
+    progress = 1 - (remaining / duration);
+    progress = Math.min(1, Math.max(0, progress));
+  }
+  if (finished) progress = 1;
+
+  const x = progress * travel;
+  setCatPosition(cd.cat, x);
+  cd.catEmoji.style.transform = 'scaleX(1)';
+
+  // Urgent when close to end: last 20% or last 10 seconds (whichever is more relevant)
+  const remainingSec = remaining / 1000;
+  const urgent = running && duration > 0 && (remainingSec <= 10 || (remaining / duration) <= 0.2);
+
+  if (finished) {
+    setCatMood(cd.catTrack, cd.catEmoji, { finished: true });
+    cd.catBadge.textContent = 'ถึงแล้ว!';
+    cd.catLabel.textContent = 'ถึงเส้นชัยแล้ว! น้องแมวทำได้เย้! 🎉';
+  } else if (urgent) {
+    setCatMood(cd.catTrack, cd.catEmoji, { running: true, urgent: true });
+    cd.catBadge.textContent = 'เร่งแล้ว!';
+    cd.catLabel.textContent = 'ใกล้หมดเวลาแล้ว น้องแมวเร่งฝีเท้า! 💨';
+  } else if (running) {
+    setCatMood(cd.catTrack, cd.catEmoji, { running: true });
+    cd.catBadge.textContent = 'กำลังวิ่ง!';
+    cd.catLabel.textContent = 'น้องแมวกำลังวิ่งไปหาเส้นชัย...';
+  } else if (duration > 0 && remaining < duration) {
+    setCatMood(cd.catTrack, cd.catEmoji, { paused: true });
+    cd.catBadge.textContent = 'พักอยู่';
+    cd.catLabel.textContent = 'น้องแมวหยุดรออยู่ กดเริ่มเพื่อวิ่งต่อ!';
+  } else {
+    setCatMood(cd.catTrack, cd.catEmoji, {});
+    cd.catBadge.textContent = 'รอออกตัว...';
+    cd.catLabel.textContent = 'ตั้งเวลาแล้วกดเริ่ม น้องแมวจะวิ่งไปถึงเส้นชัย!';
+  }
+}
+
+/* ---------- Stopwatch ---------- */
+function swTick() {
+  const now = performance.now();
+  state.stopwatch.elapsed = now - state.stopwatch.startTime + state.stopwatch.lastTickBase;
+  sw.display.innerHTML = formatMs(state.stopwatch.elapsed);
+  updateStopwatchCat();
+}
+
+function swStart() {
+  if (state.stopwatch.running) return;
+  initAudio();
+  ensureAudioResumed();
+  state.stopwatch.running = true;
+  state.stopwatch.startTime = performance.now();
+  state.stopwatch.lastTickBase = state.stopwatch.elapsed;
+  state.stopwatch.intervalId = setInterval(swTick, TICK_MS);
+  swUpdateButtons();
+  updateStopwatchCat();
+}
+
+function swPause() {
+  if (!state.stopwatch.running) return;
+  state.stopwatch.running = false;
+  clearInterval(state.stopwatch.intervalId);
+  state.stopwatch.intervalId = null;
+  state.stopwatch.elapsed = performance.now() - state.stopwatch.startTime + state.stopwatch.lastTickBase;
+  sw.display.innerHTML = formatMs(state.stopwatch.elapsed);
+  swUpdateButtons();
+  updateStopwatchCat();
+}
+
+function swReset() {
+  swPause();
+  state.stopwatch.elapsed = 0;
+  state.stopwatch.laps = [];
+  state.stopwatch.lastLapTime = 0;
+  state.stopwatch.lastTickBase = 0;
+  sw.display.innerHTML = formatMs(0);
+  sw.lapsList.innerHTML = '';
+  sw.lapsSection.hidden = true;
+  swUpdateButtons();
+  updateStopwatchCat();
+}
+
+function swLap() {
+  if (!state.stopwatch.running) return;
+  const now = performance.now();
+  const current = now - state.stopwatch.startTime + state.stopwatch.lastTickBase;
+  const split = current - state.stopwatch.lastLapTime;
+  state.stopwatch.lastLapTime = current;
+  const index = state.stopwatch.laps.length + 1;
+  state.stopwatch.laps.push({ split, total: current });
+
+  const row = document.createElement('li');
+  row.className = 'lap-row';
+  row.innerHTML = `
+    <span class="lap-number">#${pad(index)}</span>
+    <span>${formatMsShort(split)}</span>
+    <span>${formatMsShort(current)}</span>
+  `;
+  sw.lapsList.prepend(row);
+  sw.lapsSection.hidden = false;
+
+  sw.catBadge.textContent = `รอบที่ ${index}!`;
+  sw.catLabel.textContent = `บันทึกรอบที่ ${index} แล้ว เก่งมาก! ✨`;
+}
+
+function swUpdateButtons() {
+  sw.start.disabled = state.stopwatch.running;
+  sw.pause.disabled = !state.stopwatch.running;
+  sw.lap.disabled = !state.stopwatch.running;
+}
+
+/* ---------- Countdown ---------- */
+function cdUpdateDisplay() {
+  const r = Math.max(0, state.countdown.remaining);
+  cd.display.innerHTML = formatMs(r, r < 60000);
+
+  const duration = state.countdown.duration || 1;
+  const progress = duration > 0 ? r / duration : 0;
+  const offset = RING_CIRCUMFERENCE * (1 - progress);
+  cd.ring.style.strokeDashoffset = offset;
+}
+
+function cdTick() {
+  const now = performance.now();
+  state.countdown.remaining = state.countdown.duration - (now - state.countdown.startTime);
+  if (state.countdown.remaining <= 0) {
+    state.countdown.remaining = 0;
+    cdFinish();
+  }
+  cdUpdateDisplay();
+  updateCountdownCat();
+}
+
+function cdStart() {
+  if (state.countdown.running) return;
+  initAudio();
+  ensureAudioResumed();
+
+  if (state.countdown.remaining <= 0 && !state.countdown.finished) {
+    const ms = getInputMs();
+    if (ms <= 0) {
+      cd.status.textContent = 'กรุณาตั้งเวลาก่อน';
+      cd.catLabel.textContent = 'ตั้งเวลาก่อนนะ แล้วน้องแมวจะพร้อมวิ่ง!';
+      return;
+    }
+    state.countdown.duration = ms;
+    state.countdown.remaining = ms;
+  } else if (state.countdown.finished) {
+    state.countdown.finished = false;
+    appEl.classList.remove('time-up');
+    const ms = getInputMs();
+    if (ms <= 0) return;
+    state.countdown.duration = ms;
+    state.countdown.remaining = ms;
+  } else {
+    state.countdown.duration = state.countdown.remaining;
+  }
+
+  state.countdown.running = true;
+  state.countdown.startTime = performance.now();
+  cd.inputs.classList.add('is-running');
+  cd.h.disabled = true;
+  cd.m.disabled = true;
+  cd.s.disabled = true;
+  cd.status.textContent = 'กำลังนับถอยหลัง…';
+  cd.status.style.color = '';
+  state.countdown.intervalId = setInterval(cdTick, TICK_MS);
+  cdUpdateButtons();
+  cdUpdateDisplay();
+  updateCountdownCat();
+}
+
+function cdPause() {
+  if (!state.countdown.running) return;
+  state.countdown.running = false;
+  clearInterval(state.countdown.intervalId);
+  state.countdown.intervalId = null;
+  state.countdown.remaining = Math.max(0, state.countdown.duration - (performance.now() - state.countdown.startTime));
+  cd.status.textContent = 'หยุดชั่วคราว';
+  cdUpdateDisplay();
+  cdUpdateButtons();
+  updateCountdownCat();
+}
+
+function cdReset() {
+  state.countdown.running = false;
+  if (state.countdown.intervalId) {
+    clearInterval(state.countdown.intervalId);
+    state.countdown.intervalId = null;
+  }
+  state.countdown.finished = false;
+  appEl.classList.remove('time-up');
+  const ms = getInputMs();
+  state.countdown.duration = ms;
+  state.countdown.remaining = ms;
+  cd.h.disabled = false;
+  cd.m.disabled = false;
+  cd.s.disabled = false;
+  cd.status.textContent = 'พร้อมนับถอยหลัง';
+  cd.status.style.color = '';
+  cdUpdateDisplay();
+  cdUpdateButtons();
+  updateCountdownCat();
+}
+
+function cdFinish() {
+  state.countdown.running = false;
+  if (state.countdown.intervalId) {
+    clearInterval(state.countdown.intervalId);
+    state.countdown.intervalId = null;
+  }
+  state.countdown.finished = true;
+  cd.status.textContent = 'หมดเวลา!';
+  appEl.classList.add('time-up');
+  cd.inputs.classList.remove('is-running');
+  playTimeUpAlarm();
+  cd.h.disabled = false;
+  cd.m.disabled = false;
+  cd.s.disabled = false;
+  cdUpdateButtons();
+  updateCountdownCat();
+}
+
+function cdSetPreset(seconds) {
+  cdPause();
+  const ms = seconds * 1000;
+  setInputMs(ms);
+  state.countdown.duration = ms;
+  state.countdown.remaining = ms;
+  state.countdown.finished = false;
+  appEl.classList.remove('time-up');
+  cd.status.textContent = 'พร้อมนับถอยหลัง';
+  cd.h.disabled = false;
+  cd.m.disabled = false;
+  cd.s.disabled = false;
+  cdUpdateDisplay();
+  cdUpdateButtons();
+  updateCountdownCat();
+}
+
+function cdUpdateButtons() {
+  cd.start.disabled = state.countdown.running;
+  cd.pause.disabled = !state.countdown.running;
+}
+
+function onCdInputChange() {
+  if (state.countdown.running) return;
+  clampInput(cd.h);
+  clampInput(cd.m);
+  clampInput(cd.s);
+  const ms = getInputMs();
+  state.countdown.duration = ms;
+  state.countdown.remaining = ms;
+  state.countdown.finished = false;
+  appEl.classList.remove('time-up');
+  cd.status.textContent = 'พร้อมนับถอยหลัง';
+  cdUpdateDisplay();
+  updateCountdownCat();
+}
+
+/* ---------- Mode switching ---------- */
+function switchMode(newMode) {
+  if (newMode === state.mode) return;
+
+  swPause();
+  cdPause();
+
+  state.mode = newMode;
+
+  tabButtons.forEach((btn) => {
+    const active = btn.dataset.mode === newMode;
+    btn.classList.toggle('is-active', active);
+    btn.setAttribute('aria-selected', String(active));
+  });
+
+  panels.forEach((panel) => {
+    const active = panel.id === `panel-${newMode}`;
+    panel.classList.toggle('is-active', active);
+    panel.hidden = !active;
+  });
+
+  refreshCats();
+}
+
+/* ---------- Sound toggle ---------- */
+function toggleSound() {
+  state.soundEnabled = !state.soundEnabled;
+  btnSound.setAttribute('aria-pressed', String(state.soundEnabled));
+  iconSoundOn.hidden = !state.soundEnabled;
+  iconSoundOff.hidden = state.soundEnabled;
+  if (state.soundEnabled) {
+    initAudio();
+    ensureAudioResumed();
+    playBeep(1320, 0.08, 'sine', 0);
+  }
+}
+
+/* ---------- Fullscreen ---------- */
+function toggleFullscreen() {
+  const fsEl = document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement;
+  if (!fsEl) {
+    const req = appEl.requestFullscreen || appEl.webkitRequestFullscreen || appEl.msRequestFullscreen;
+    if (req) req.call(appEl).catch(() => {});
+  } else {
+    const exit = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    if (exit) exit.call(document).catch(() => {});
+  }
+}
+
+/* ---------- Keyboard shortcuts ---------- */
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+
+  const key = e.key.toLowerCase();
+  if (key === ' ') {
+    e.preventDefault();
+    if (state.mode === 'stopwatch') {
+      state.stopwatch.running ? swPause() : swStart();
+    } else {
+      state.countdown.running ? cdPause() : cdStart();
+    }
+  } else if (key === 'l') {
+    if (state.mode === 'stopwatch') swLap();
+  } else if (key === 'r') {
+    if (state.mode === 'stopwatch') swReset();
+    else cdReset();
+  } else if (key === 'f') {
+    toggleFullscreen();
+  } else if (key === 's') {
+    toggleSound();
+  } else if (key === 'escape') {
+    if (document.fullscreenElement) toggleFullscreen();
+  }
+});
+
+/* ---------- Event bindings ---------- */
+tabButtons.forEach((btn) => {
+  btn.addEventListener('click', () => switchMode(btn.dataset.mode));
+});
+
+sw.start.addEventListener('click', swStart);
+sw.pause.addEventListener('click', swPause);
+sw.reset.addEventListener('click', swReset);
+sw.lap.addEventListener('click', swLap);
+
+cd.start.addEventListener('click', cdStart);
+cd.pause.addEventListener('click', cdPause);
+cd.reset.addEventListener('click', cdReset);
+
+[cd.h, cd.m, cd.s].forEach((input) => {
+  input.addEventListener('change', onCdInputChange);
+  input.addEventListener('input', () => {
+    if (!state.countdown.running) onCdInputChange();
+  });
+});
+
+cd.presetButtons.forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const seconds = parseInt(btn.dataset.sec, 10);
+    cdSetPreset(seconds);
+  });
+});
+
+btnSound.addEventListener('click', toggleSound);
+btnFullscreen.addEventListener('click', toggleFullscreen);
+
+window.addEventListener('resize', () => {
+  refreshCats();
+});
+
+/* ---------- Init ---------- */
+function init() {
+  cd.ring.style.strokeDasharray = `${RING_CIRCUMFERENCE} ${RING_CIRCUMFERENCE}`;
+  cd.ring.style.strokeDashoffset = 0;
+
+  setInputMs(60000);
+  state.countdown.duration = 60000;
+  state.countdown.remaining = 60000;
+
+  cdUpdateDisplay();
+  sw.display.innerHTML = formatMs(0);
+  swUpdateButtons();
+  cdUpdateButtons();
+
+  btnSound.setAttribute('aria-pressed', String(state.soundEnabled));
+  iconSoundOn.hidden = !state.soundEnabled;
+  iconSoundOff.hidden = state.soundEnabled;
+
+  refreshCats();
+}
+
+init();
+  </script>
+</body>
+</html>
