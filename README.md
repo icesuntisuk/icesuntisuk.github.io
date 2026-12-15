@@ -25,6 +25,7 @@ I have had the great fortune to be involved with nearly every dimension of cyber
 ## Contents
 
 - [About Me](#about-me)
+- [Contents](#contents)
 - [Experience](#experience)
 - [Education](#education)
 - [Training](#training)
@@ -189,6 +190,8 @@ My **hobbies** include Playing Basketball, Running, Surf Skating and Reading boo
 
 - [QR Generator](https://icesuntisuk.github.io/MyApp/qrgen.html)
 - [NIST CSF 2.0 Assessment Tool](https://icesuntisuk.github.io/MyApp/nistcsf.html)
+- [Cyber Hunt](https://icesuntisuk.github.io/GAME/CyberHunt.html)
+- [CyberMonipoly](https://icesuntisuk.github.io/GAME/CyberMonopoly.html)
 
 ---
 
