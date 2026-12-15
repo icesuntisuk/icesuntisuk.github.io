@@ -162,4 +162,8 @@ My **hobbies** include Playing Basketball, Running, Surf Skating and Reading boo
 * [EP.12 Inter VLAN (L3 Switch)](https://youtu.be/dxEkfXSKt8o)
 * [EP.13 CDP Protocol](https://youtu.be/qkgbYK6iKdQ)
 
+### **Free App for All** 
+* [QR Generator](https://icesuntisuk.github.io/MyApp/qrgen.html)
+* [NIST CSF 2.0 Assessment Tool](https://icesuntisuk.github.io/MyApp/nistcsf.html)
+
 **Updated on ๓๐ พ.ย.๖๙**
