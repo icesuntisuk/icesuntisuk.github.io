@@ -49,11 +49,11 @@ I have had the great fortune to be involved with nearly every dimension of cyber
   - Course: Computer System Security
   - Course: Software Security & Secure Coding
   - Course: Windows Enterprise and Services Management
-  - Course: Professional Prepation for Network Engineer and Cybersecurity
+  - Course: Professional Preparation for Network Engineer and Cybersecurity
   - Course: Network and System Security Audit
 
-- **Working:** Instructor and Security Specialist @ DE2Solution Co.,ltd.
-  - Course: Comptia Network+
+- **Working:** Instructor and Security Specialist @ DE2Solution Co., Ltd.
+  - Course: CompTIA Network+
   - Course: Palo Alto & Fortigate Next-generation Firewall
 
 - **Working:** Instructor and Security Specialist @ Netprime System.
@@ -79,28 +79,28 @@ I have had the great fortune to be involved with nearly every dimension of cyber
   - Designed the enterprise network.
   - Implemented the network security/NGFW/UTM/IPS/other.
   - Migrated network and firewall.
-  - Deployed network mangement software.
+  - Deployed network management software.
   - Migrated WAN link from MPLS to ADVPN. (Connected branches by ADSL+LTE to HQ)
-  - Worked in a project team which works across the time line.
-  - Responsible for design and implement network security in cooperate.
+  - Worked in a project team across the project timeline.
+  - Responsible for designing and implementing network security in a corporate environment.
 
 - **2011 - 2012:** Business Development Engineer
-  - Responsible for support computer system and network.
+  - Responsible for supporting computer systems and networks.
 
 ## Education
 
 - **Graduated:** Master Computer Science (Network Engineering and Information Security) Major Cyber Security from Mahanakorn University of Technology in 2021. (GPA: 3.92)
-  - 1 year scholarship.
-  - Instructor Course: Paloalto Firewall Essentials
-  - Lecturer in Cyber Security in action 2
+  - Awarded a 1-year scholarship.
+  - Instructor Course: Palo Alto Firewall Essentials
+  - Lecturer in Cyber Security in Action 2
     - Topic: Security exercise in the real world
 
 - **Graduated:** Master of Business Administration from University of the Thai Chamber and Commerce in 2016. (GPA: 3.57)
 
-- **Graduated:** First class honours Bachelor of Computer Engineering form Mahanakorn University of Technology in 2012. (GPA: 3.50)
-  - Class president of CPE#5
-  - Teacher assistant of the course.
-  - Full scholarship.
+- **Graduated:** First-class honours Bachelor of Computer Engineering from Mahanakorn University of Technology in 2012. (GPA: 3.50)
+  - Class president of CPE#5.
+  - Teaching assistant for course activities.
+  - Awarded a full scholarship.
 
 ## Training
 
@@ -118,7 +118,7 @@ I have had the great fortune to be involved with nearly every dimension of cyber
 - Certified in Cybersecurity (ISC)² (CC)
 - CompTIA Network+
 - CompTIA Security+
-- CompTIA Pentest+
+- CompTIA PenTest+
 - CompTIA CySA+
 - CompTIA SecurityX (CASP+)
 - Certified Ethical Hacker (CEH)
@@ -132,10 +132,10 @@ I have had the great fortune to be involved with nearly every dimension of cyber
 - CCNP (Cisco Certified Network Professional)
 - CCDA (Cisco Certified Design Associate)
 - CCNA (Cisco Certified Network Associate)
-- PaloAlto ACE
+- Palo Alto ACE
 - HP Advanced Sales Certified
 - HP Sales certify
-- ICSI\|CNSS Certified Network Security Speciallist
+- ICSI\|CNSS Certified Network Security Specialist
 - Certificate of The Skillfulness as Cyber-Warrior by IXIA Cyber Combat 2018
 
 ## Specialties
@@ -164,11 +164,11 @@ My **hobbies** include Playing Basketball, Running, Surf Skating and Reading boo
 - [Library requests_safe ทำงานอย่างไร](/KB/requests_safe_python.md)
 - [How to fix XSS-Reflected (GET)](/KB/xss-reflected-get.md)
 - [Secure Access Service Edge (SASE)](/KB/SASE.md)
-- [2-Factorauthentication on GitHub](/KB/2factorauthGitHub.md)
+- [2-Factor Authentication on GitHub](/KB/2factorauthGitHub.md)
 - [OWASP ASVS V11 Business Logic Verification Requirements](https://gitlab.com/NEIS0736/2020/-/wikis/Requirement/V11-Business-Logic-Verification-Requirements)
 - [FIM to Line notify powered by Thanakorn and Icesuntisuk](/File_Integrity_Monitor/README.md)
 - [Thai Wordlist Generator](/KB/TH-WLGen/README.md)
-- [How to dump password on WindowsOS via Minikaz](/KB/minikaz.md)
+- [How to dump password on Windows OS via Mimikatz](/KB/minikaz.md)
 
 ## บทเรียนฟรี หัวข้อ เครือข่ายคอมพิวเตอร์ 101
 
