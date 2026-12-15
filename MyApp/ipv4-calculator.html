@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <meta name="theme-color" content="#0f6c8c" />
+  <title>IPv4 Subnet Calculator</title>
+  <style>
+    :root {
+      --bg: #f3f7fa;
+      --bg-accent: #e9f3f7;
+      --surface: #ffffff;
+      --surface-alt: #f8fbfd;
+      --ink: #1f3142;
+      --ink-muted: #5f7285;
+      --line: #d9e5ef;
+      --line-soft: #e6eef5;
+      --primary: #0f6c8c;
+      --primary-dark: #0b5872;
+      --primary-soft: #e7f4f8;
+      --net: #1477a8;
+      --net-bg: #eaf5fb;
+      --host: #d97706;
+      --host-bg: #fff7e8;
+      --ok: #1f8f5f;
+      --ok-bg: #eaf8f1;
+      --danger: #c0392b;
+      --danger-bg: #fff3f2;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(20, 40, 60, 0.04), 0 6px 18px rgba(20, 40, 60, 0.04);
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: "Noto Sans Thai", "Sukhumvit Set", "Thonburi", "Segoe UI", Tahoma, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 300px at 50% -50px, #dceef5 0%, transparent 70%),
+        linear-gradient(180deg, #eef5f9 0%, var(--bg) 220px);
+      line-height: 1.55;
+      min-width: 320px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 40px;
+    }
+
+    /* Header */
+    .hero {
+      padding: 10px 4px 22px;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 2px;
+      flex: 0 0 auto;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(26px, 4.8vw, 38px);
+      line-height: 1.2;
+      color: #16384d;
+      letter-spacing: -0.2px;
+    }
+    .hero p {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 15px;
+      max-width: 860px;
+    }
+
+    /* Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+    .panel-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 18px;
+      color: #1a4058;
+      line-height: 1.3;
+    }
+    .panel-desc {
+      margin: 6px 0 0;
+      color: var(--ink-muted);
+      font-size: 14px;
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 18px;
+      color: #1a4058;
+      line-height: 1.3;
+    }
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 30px;
+      height: 30px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 700;
+      flex: 0 0 auto;
+      border: 1px solid #cfe5ee;
+    }
+
+    /* Input */
+    .input-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(220px, 1fr) auto;
+      gap: 14px;
+      align-items: end;
+    }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 7px;
+      color: #2d455a;
+    }
+    .field-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #718399;
+    }
+    input[type="text"], select {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      border: 1px solid #bfd2e2;
+      border-radius: 10px;
+      font-size: 16px; /* prevents iOS zoom */
+      font-family: var(--sans);
+      color: var(--ink);
+      background: #fff;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+    select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5 7.5L10 12.5L15 7.5' stroke='%235f7285' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      padding-right: 38px;
+      cursor: pointer;
+    }
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: #5ea3bf;
+      box-shadow: 0 0 0 4px rgba(15, 108, 140, 0.1);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+    .btn {
+      min-height: 48px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.02s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary {
+      background: #f3f7fa;
+      color: #2e465a;
+      border-color: #ccdbe7;
+    }
+    .btn-secondary:hover { background: #eaf1f6; }
+
+    .meta-row {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px 18px;
+      flex-wrap: wrap;
+      align-items: center;
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+    .meta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: #f6f9fb;
+      border: 1px solid #e3ebf1;
+      border-radius: 999px;
+      color: #587084;
+    }
+    .meta-pill code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: #34556d;
+    }
+
+    .error {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 14px;
+      background: var(--danger-bg);
+      border: 1px solid #f0cdca;
+      color: #a3362c;
+      border-radius: 10px;
+      font-size: 14px;
+    }
+    .error.show { display: block; }
+
+    /* Results */
+    .results { display: none; }
+    .results.show { display: block; }
+
+    /* Summary cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .stat {
+      background: linear-gradient(180deg, #fbfdff 0%, #f6fafc 100%);
+      border: 1px solid #dce9f2;
+      border-radius: 14px;
+      padding: 16px;
+      min-width: 0;
+    }
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #64798d;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .stat-value {
+      font-family: var(--mono);
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 700;
+      color: #163f5a;
+      word-break: break-word;
+      line-height: 1.35;
+    }
+    .stat-sub {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #6a7d8f;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+    .stat-sub.mono { font-family: var(--mono); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 14px;
+      min-width: 760px;
+    }
+    th, td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e5edf3;
+      vertical-align: middle;
+      text-align: left;
+    }
+    th {
+      background: #f5f9fc;
+      color: #3a5870;
+      font-size: 13px;
+      font-weight: 700;
+      border-bottom: 1px solid #d4e2ec;
+      white-space: nowrap;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #fafcfe; }
+    .mono { font-family: var(--mono); }
+    .name-cell { font-weight: 600; color: #2f4a62; white-space: nowrap; }
+    .bin {
+      font-family: var(--mono);
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .net-bit { color: var(--net); font-weight: 700; }
+    .host-bit { color: var(--host); font-weight: 700; }
+    .sep { color: #93a5b5; padding: 0 4px; }
+
+    .legend {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 8px; }
+    .swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      flex: 0 0 auto;
+    }
+    .swatch.net { background: var(--net); }
+    .swatch.host { background: var(--host); }
+    .swatch.usable { background: #cfe7d8; border: 1px solid #9fc7b0; }
+    .swatch.ip { background: #c0392b; }
+
+    /* Explanation blocks */
+    .explain { display: grid; gap: 14px; }
+    .explain-block {
+      padding: 16px;
+      background: #fbfdff;
+      border: 1px solid #e1eaf2;
+      border-radius: 12px;
+      min-width: 0;
+    }
+    .explain-block h3 {
+      margin: 0 0 8px;
+      font-size: 15px;
+      color: #234a67;
+      line-height: 1.4;
+    }
+    .explain-block p {
+      margin: 0 0 10px;
+      color: #455d72;
+      font-size: 14px;
+    }
+    .explain-block p:last-child { margin-bottom: 0; }
+    .formula {
+      font-family: var(--mono);
+      background: #f3f8fb;
+      border: 1px solid #dbe8f1;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.85;
+      color: #1f415a;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      white-space: nowrap;
+    }
+    .formula .dim { color: #6b7f91; }
+    .formula .hl-net { color: var(--net); font-weight: 700; }
+    .formula .hl-host { color: #c96a12; font-weight: 700; }
+    .note {
+      margin-top: 10px;
+      padding: 11px 13px;
+      background: #fffaf2;
+      border: 1px solid #f1dfbf;
+      border-radius: 10px;
+      color: #7a4a10;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* Detail grid */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .detail-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: #fff;
+      min-width: 0;
+    }
+    .kv {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 0;
+      font-size: 14px;
+    }
+    .kv td {
+      padding: 11px 14px;
+      border-bottom: 1px solid #e8eff5;
+      vertical-align: top;
+    }
+    .kv tr:last-child td { border-bottom: none; }
+    .kv td:first-child {
+      width: 42%;
+      color: #5a6f82;
+      font-size: 13px;
+    }
+    .kv td:last-child {
+      font-family: var(--mono);
+      color: #183f5c;
+      word-break: break-word;
+      font-size: 13px;
+    }
+
+    /* Range */
+    .range-block {
+      padding: 16px;
+      background: #fbfdff;
+      border: 1px solid #e1eaf2;
+      border-radius: 12px;
+    }
+    .range-summary {
+      font-size: 14px;
+      line-height: 1.9;
+      color: #35516a;
+      margin-bottom: 16px;
+      word-break: break-word;
+    }
+    .range-bar-track {
+      position: relative;
+      height: 20px;
+      background: #eaf1f7;
+      border: 1px solid #ccdae7;
+      border-radius: 999px;
+      overflow: visible;
+      margin: 10px 2px 0;
+    }
+    .range-usable {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      background: #cfe7d8;
+      border-radius: 999px;
+      min-width: 2px;
+    }
+    .range-marker {
+      position: absolute;
+      top: -5px;
+      width: 3px;
+      height: 30px;
+      background: #c0392b;
+      border-radius: 2px;
+      transform: translateX(-1px);
+      box-shadow: 0 0 0 2px rgba(255,255,255,0.8);
+    }
+    .range-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 12px;
+      font-family: var(--mono);
+      color: #5f7387;
+    }
+    .range-labels span { min-width: 0; word-break: break-word; }
+    .range-labels span:last-child { text-align: right; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--sans);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    .badge-green { background: #e8f6ef; color: #1f7a52; border: 1px solid #cde8d9; }
+    .badge-gray { background: #f2f5f8; color: #5a6878; border: 1px solid #dde5ee; }
+
+    .footer {
+      padding: 8px 4px 0;
+      color: #708396;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    /* Responsive */
+    @media (max-width: 1020px) {
+      .summary-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .input-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+      .input-grid .actions { grid-column: 1 / -1; }
+    }
+    @media (max-width: 720px) {
+      .page { padding: 16px 14px 28px; }
+      .panel { padding: 16px; border-radius: 14px; }
+      .input-grid { grid-template-columns: 1fr; }
+      .actions { flex-direction: column; }
+      .btn { width: 100%; }
+      .summary-grid { grid-template-columns: 1fr; }
+      .detail-grid { grid-template-columns: 1fr; }
+      .kv td { display: block; width: 100%; padding: 8px 12px; }
+      .kv td:first-child { padding-bottom: 2px; border-bottom: none; color: #6a7e91; }
+      .kv td:last-child { padding-top: 0; }
+      .formula { font-size: 12px; line-height: 1.8; }
+      .range-labels { flex-direction: column; gap: 4px; }
+      .range-labels span:last-child { text-align: left; }
+      .panel-header { margin-bottom: 14px; }
+    }
+    @media (max-width: 420px) {
+      h1 { font-size: 26px; }
+      .stat-value { font-size: 18px; }
+      .hero p { font-size: 14px; }
+      .meta-row { gap: 8px; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .panel { box-shadow: none; }
+      .actions, .meta-row .meta-pill.hide-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow">Network Tool</div>
+      <h1>IPv4 Subnet Calculator</h1>
+      <p>คำนวณ Subnet จาก IPv4 Address และ Prefix (CIDR) พร้อมแสดงขั้นตอนการคิดแบบละเอียด ตั้งแต่การแปลงเลขฐานสอง การ AND หา Network Address ไปจนถึงช่วง Host ที่ใช้งานได้</p>
+    </header>
+
+    <section class="panel" aria-labelledby="input-title">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title" id="input-title">ข้อมูลนำเข้า</h2>
+          <p class="panel-desc">กรอก IP Address และเลือก Prefix Length แล้วกดคำนวณ</p>
+        </div>
+      </div>
+
+      <div class="input-grid">
+        <div class="field">
+          <label for="ipInput">IP Address</label>
+          <input id="ipInput" type="text" inputmode="decimal" value="192.168.10.130" placeholder="เช่น 192.168.10.130" autocomplete="off" spellcheck="false" />
+          <div class="field-hint">รองรับรูปแบบ x.x.x.x หรือ x.x.x.x/prefix</div>
+        </div>
+        <div class="field">
+          <label for="prefixInput">Prefix Length (CIDR)</label>
+          <select id="prefixInput"></select>
+          <div class="field-hint">เลือก /0 ถึง /32</div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="calcBtn" type="button">คำนวณ</button>
+          <button class="btn btn-secondary" id="exampleBtn" type="button">ตัวอย่างสุ่ม</button>
+        </div>
+      </div>
+
+      <div class="meta-row">
+        <span class="meta-pill">ตัวอย่าง: <code>10.0.5.20/22</code></span>
+        <span class="meta-pill">รองรับทุกอุปกรณ์</span>
+        <span class="meta-pill">คำนวณในเบราว์เซอร์ (ไม่มีส่งข้อมูลออก)</span>
+      </div>
+
+      <div id="errorBox" class="error" role="alert" aria-live="polite"></div>
+    </section>
+
+    <div id="results" class="results">
+      <section class="panel" aria-labelledby="summary-title">
+        <div class="section-head">
+          <h2 id="summary-title">สรุปผลลัพธ์</h2>
+        </div>
+        <div class="summary-grid">
+          <div class="stat">
+            <div class="stat-label">IP Address</div>
+            <div class="stat-value" id="sumIp"></div>
+            <div class="stat-sub" id="sumIpClass"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Subnet Mask</div>
+            <div class="stat-value" id="sumMask"></div>
+            <div class="stat-sub mono" id="sumPrefix"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Network / Usable Range</div>
+            <div class="stat-value" id="sumNetwork"></div>
+            <div class="stat-sub mono" id="sumRange"></div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Broadcast</div>
+            <div class="stat-value" id="sumBroadcast"></div>
+            <div class="stat-sub" id="sumHostCount"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="binary-title">
+        <div class="section-head">
+          <span class="step-badge">1</span>
+          <div>
+            <h2 id="binary-title">การแปลงเป็นเลขฐานสอง (Binary)</h2>
+            <p class="panel-desc">IPv4 มี 32 บิต แบ่งเป็น 4 ออกเต็ต (ออกเต็ตละ 8 บิต) สีฟ้าคือ Network bits และสีส้มคือ Host bits</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:180px;">รายการ</th>
+                <th style="width:170px;">ค่าฐานสิบ (Decimal)</th>
+                <th>ค่าฐานสอง (Binary) 32 บิต</th>
+              </tr>
+            </thead>
+            <tbody id="binaryTableBody"></tbody>
+          </table>
+        </div>
+        <div class="legend" aria-label="คำอธิบายสี">
+          <span class="legend-item"><i class="swatch net"></i>Network bits (<span id="legendNetBits" class="mono"></span> บิต)</span>
+          <span class="legend-item"><i class="swatch host"></i>Host bits (<span id="legendHostBits" class="mono"></span> บิต)</span>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="steps-title">
+        <div class="section-head">
+          <span class="step-badge">2</span>
+          <div>
+            <h2 id="steps-title">รายละเอียดการคำนวณทีละขั้นตอน</h2>
+            <p class="panel-desc">อธิบายที่มาของผลลัพธ์แต่ละค่าอย่างเป็นลำดับ</p>
+          </div>
+        </div>
+
+        <div class="explain">
+          <div class="explain-block">
+            <h3>ขั้นตอนที่ 2.1: กำหนด Subnet Mask จาก Prefix</h3>
+            <p id="stepMaskText"></p>
+            <div class="formula" id="stepMaskFormula"></div>
+          </div>
+
+          <div class="explain-block">
+            <h3>ขั้นตอนที่ 2.2: หา Network Address (IP AND Subnet Mask)</h3>
+            <p>หลักการ: บิตที่ Mask เป็น <span class="mono">1</span> จะคงค่าบิตเดิมของ IP (ส่วน Network) และบิตที่ Mask เป็น <span class="mono">0</span> จะกลายเป็น <span class="mono">0</span> (ส่วน Host). ผลของ AND จะเป็น <span class="mono">1</span> ก็ต่อเมื่อทั้งสองบิตเป็น <span class="mono">1</span></p>
+            <div class="formula" id="stepAndFormula"></div>
+            <div class="note" id="stepAndNote"></div>
+          </div>
+
+          <div class="explain-block">
+            <h3>ขั้นตอนที่ 2.3: หา Wildcard Mask</h3>
+            <p>Wildcard Mask คือค่ากลับบิตของ Subnet Mask (หรือคิดจาก <span class="mono">255.255.255.255 - Subnet Mask</span>) ใช้ระบุส่วนที่เป็น Host bits</p>
+            <div class="formula" id="stepWildcardFormula"></div>
+          </div>
+
+          <div class="explain-block">
+            <h3>ขั้นตอนที่ 2.4: หา Broadcast Address</h3>
+            <p>Broadcast Address คือ Address สุดท้ายของ Subnet เกิดจากการทำให้ Host bits ทุกบิตเป็น <span class="mono">1</span> (หรือคำนวณจาก <span class="mono">Network Address OR Wildcard Mask</span>)</p>
+            <div class="formula" id="stepBroadcastFormula"></div>
+          </div>
+
+          <div class="explain-block">
+            <h3>ขั้นตอนที่ 2.5: หาช่วง Host ที่ใช้งานได้ และจำนวน Host</h3>
+            <p id="stepHostText"></p>
+            <div class="formula" id="stepHostFormula"></div>
+            <div class="note" id="stepHostNote" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="detail-title">
+        <div class="section-head">
+          <span class="step-badge">3</span>
+          <div>
+            <h2 id="detail-title">ตารางสรุปรายละเอียดเครือข่าย</h2>
+            <p class="panel-desc">สรุปค่าที่สำคัญทั้งหมดของ Subnet นี้ในรูปแบบอ่านง่าย</p>
+          </div>
+        </div>
+        <div class="detail-grid">
+          <div class="detail-card table-wrap" style="border:none; border-radius:12px;">
+            <table class="kv">
+              <tbody id="detailTableLeft"></tbody>
+            </table>
+          </div>
+          <div class="detail-card table-wrap" style="border:none; border-radius:12px;">
+            <table class="kv">
+              <tbody id="detailTableRight"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="range-title">
+        <div class="section-head">
+          <span class="step-badge">4</span>
+          <div>
+            <h2 id="range-title">ภาพรวมขอบเขต Subnet</h2>
+            <p class="panel-desc">แสดงตำแหน่งของ IP ที่กรอกภายในช่วง Address ของ Subnet</p>
+          </div>
+        </div>
+        <div class="range-block">
+          <div class="range-summary" id="rangeFormula"></div>
+          <div class="range-bar-track" aria-hidden="true">
+            <div id="rangeUsable" class="range-usable"></div>
+            <div id="rangeMarker" class="range-marker"></div>
+          </div>
+          <div class="range-labels">
+            <span id="rangeStartLabel"></span>
+            <span id="rangeEndLabel"></span>
+          </div>
+          <div class="legend" style="margin-top:14px;">
+            <span class="legend-item"><i class="swatch usable"></i>ช่วง Host ที่ใช้งานได้</span>
+            <span class="legend-item"><i class="swatch ip"></i>ตำแหน่ง IP ที่กรอก</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <footer class="footer">
+      Single HTML file &bull; คำนวณบนเบราว์เซอร์ของคุณ &bull; รองรับการแสดงผลบนมือถือ แท็บเล็ต และเดสก์ท็อป
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const ipInput = document.getElementById('ipInput');
+      const prefixInput = document.getElementById('prefixInput');
+      const calcBtn = document.getElementById('calcBtn');
+      const exampleBtn = document.getElementById('exampleBtn');
+      const errorBox = document.getElementById('errorBox');
+      const results = document.getElementById('results');
+
+      function prefixToMask(prefix) {
+        if (prefix === 0) return 0 >>> 0;
+        return (0xFFFFFFFF << (32 - prefix)) >>> 0;
+      }
+      function intToOctets(uint32) {
+        return [
+          (uint32 >>> 24) & 255,
+          (uint32 >>> 16) & 255,
+          (uint32 >>> 8) & 255,
+          uint32 & 255
+        ];
+      }
+      function maskToDotted(uint32) {
+        return intToOctets(uint32).join('.');
+      }
+      function octetToBinary(n) {
+        return n.toString(2).padStart(8, '0');
+      }
+      function dottedBinary(uint32) {
+        return intToOctets(uint32).map(octetToBinary).join('.');
+      }
+
+      // Populate prefix dropdown
+      for (let i = 0; i <= 32; i++) {
+        const opt = document.createElement('option');
+        const mask = prefixToMask(i);
+        opt.value = String(i);
+        opt.textContent = '/' + i + '  -  ' + maskToDotted(mask);
+        prefixInput.appendChild(opt);
+      }
+      prefixInput.value = '24';
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add('show');
+        results.classList.remove('show');
+      }
+      function clearError() {
+        errorBox.textContent = '';
+        errorBox.classList.remove('show');
+      }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+      function parseIP(str) {
+        const s = str.trim();
+        const parts = s.split('.');
+        if (parts.length !== 4) return null;
+        const nums = [];
+        for (const p of parts) {
+          if (!/^\d+$/.test(p)) return null;
+          if (p.length > 1 && p.startsWith('0')) {
+            // allow "0" but reject odd leading-zero forms to avoid confusion
+            // (still accept single 0)
+          }
+          const n = Number(p);
+          if (n < 0 || n > 255) return null;
+          nums.push(n);
+        }
+        return nums;
+      }
+      function ipToInt(octets) {
+        return (((octets[0] << 24) >>> 0) + ((octets[1] << 16) >>> 0) + ((octets[2] << 8) >>> 0) + (octets[3] >>> 0)) >>> 0;
+      }
+      function formatNumber(n) {
+        return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+      }
+      function colorizeBinary(uint32, prefix) {
+        const bits = intToOctets(uint32).map(octetToBinary).join('');
+        let html = '';
+        for (let i = 0; i < 32; i++) {
+          if (i > 0 && i % 8 === 0) html += '<span class="sep">.</span>';
+          const cls = i < prefix ? 'net-bit' : 'host-bit';
+          html += '<span class="' + cls + '">' + bits[i] + '</span>';
+        }
+        return html;
+      }
+      function getClassInfo(firstOctet) {
+        if (firstOctet >= 1 && firstOctet <= 126) return { cls: 'A', range: '1.0.0.0 - 126.255.255.255', defaultPrefix: 8 };
+        if (firstOctet >= 128 && firstOctet <= 191) return { cls: 'B', range: '128.0.0.0 - 191.255.255.255', defaultPrefix: 16 };
+        if (firstOctet >= 192 && firstOctet <= 223) return { cls: 'C', range: '192.0.0.0 - 223.255.255.255', defaultPrefix: 24 };
+        if (firstOctet >= 224 && firstOctet <= 239) return { cls: 'D (Multicast)', range: '224.0.0.0 - 239.255.255.255', defaultPrefix: null };
+        if (firstOctet >= 240 && firstOctet <= 255) return { cls: 'E (Reserved)', range: '240.0.0.0 - 255.255.255.255', defaultPrefix: null };
+        if (firstOctet === 127) return { cls: 'Loopback', range: '127.0.0.0 - 127.255.255.255', defaultPrefix: 8 };
+        return { cls: 'N/A', range: '-', defaultPrefix: null };
+      }
+      function getIpType(uint32, firstOctet) {
+        const types = [];
+        const second = (uint32 >>> 16) & 255;
+        if (firstOctet === 10) types.push('Private (RFC 1918)');
+        if (firstOctet === 172 && second >= 16 && second <= 31) types.push('Private (RFC 1918)');
+        if (firstOctet === 192 && second === 168) types.push('Private (RFC 1918)');
+        if (firstOctet === 127) types.push('Loopback');
+        if (firstOctet === 169 && second === 254) types.push('Link-local (APIPA)');
+        if (firstOctet >= 224 && firstOctet <= 239) types.push('Multicast');
+        if (firstOctet >= 240) types.push('Reserved');
+        if (firstOctet === 0) types.push('This network');
+        if (types.length === 0) types.push('Public');
+        return types.join(', ');
+      }
+      function calc() {
+        clearError();
+        let raw = ipInput.value.trim();
+        let prefix = parseInt(prefixInput.value, 10);
+
+        // Allow input like 192.168.1.10/24
+        const slashIndex = raw.indexOf('/');
+        if (slashIndex !== -1) {
+          const ipPart = raw.slice(0, slashIndex).trim();
+          const prefixPart = raw.slice(slashIndex + 1).trim();
+          if (/^\d+$/.test(prefixPart)) {
+            const p = Number(prefixPart);
+            if (p >= 0 && p <= 32) {
+              prefix = p;
+              prefixInput.value = String(p);
+              raw = ipPart;
+            } else {
+              showError('Prefix Length ต้องอยู่ระหว่าง 0 ถึง 32');
+              return;
+            }
+          } else {
+            showError('รูปแบบ Prefix ไม่ถูกต้อง (ตัวอย่างที่ถูกต้อง: 192.168.1.10/24)');
+            return;
+          }
+        }
+
+        const octets = parseIP(raw);
+        if (!octets) {
+          showError('รูปแบบ IP Address ไม่ถูกต้อง กรุณากรอกเลข 4 ชุด (0-255) คั่นด้วยจุด เช่น 192.168.10.130');
+          return;
+        }
+        if (isNaN(prefix) || prefix < 0 || prefix > 32) {
+          showError('Prefix Length ต้องอยู่ระหว่าง 0 ถึง 32');
+          return;
+        }
+
+        const ipInt = ipToInt(octets);
+        const maskInt = prefixToMask(prefix);
+        const wildcardInt = (~maskInt) >>> 0;
+        const networkInt = (ipInt & maskInt) >>> 0;
+        const broadcastInt = (networkInt | wildcardInt) >>> 0;
+
+        const hostBits = 32 - prefix;
+        const totalAddresses = Math.pow(2, hostBits);
+        let usableHosts, firstHost, lastHost, firstHostStr, lastHostStr, rangeNote;
+
+        if (prefix === 32) {
+          usableHosts = 1;
+          firstHost = ipInt;
+          lastHost = ipInt;
+          firstHostStr = maskToDotted(ipInt);
+          lastHostStr = maskToDotted(ipInt);
+          rangeNote = '/32 เป็น host route (ระบุ Host เดียว) มี 1 address ที่ใช้งานได้คือ IP นั้นเอง';
+        } else if (prefix === 31) {
+          usableHosts = 2;
+          firstHost = networkInt;
+          lastHost = broadcastInt;
+          firstHostStr = maskToDotted(networkInt);
+          lastHostStr = maskToDotted(broadcastInt);
+          rangeNote = '/31 ใช้สำหรับ point-to-point link (RFC 3021) มี 2 address และใช้งานได้ทั้งคู่ ไม่มี Network/Broadcast แบบปกติ';
+        } else {
+          usableHosts = totalAddresses - 2;
+          firstHost = (networkInt + 1) >>> 0;
+          lastHost = (broadcastInt - 1) >>> 0;
+          firstHostStr = maskToDotted(firstHost);
+          lastHostStr = maskToDotted(lastHost);
+          rangeNote = '';
+        }
+
+        const ipClass = getClassInfo(octets[0]);
+        const ipType = getIpType(ipInt, octets[0]);
+        const ipBinary = dottedBinary(ipInt);
+        const maskBinary = dottedBinary(maskInt);
+        const networkBinary = dottedBinary(networkInt);
+        const broadcastBinary = dottedBinary(broadcastInt);
+        const wildcardBinary = dottedBinary(wildcardInt);
+
+        // Summary
+        document.getElementById('sumIp').textContent = maskToDotted(ipInt);
+        document.getElementById('sumIpClass').textContent = 'Class ' + ipClass.cls + ' • ' + ipType;
+        document.getElementById('sumMask').textContent = maskToDotted(maskInt);
+        document.getElementById('sumPrefix').textContent = '/' + prefix + '  •  Wildcard ' + maskToDotted(wildcardInt);
+        document.getElementById('sumNetwork').textContent = maskToDotted(networkInt);
+        document.getElementById('sumRange').textContent = firstHostStr + ' - ' + lastHostStr;
+        document.getElementById('sumBroadcast').textContent = maskToDotted(broadcastInt);
+        document.getElementById('sumHostCount').textContent = 'Usable hosts: ' + formatNumber(usableHosts) + ' (ทั้งหมด ' + formatNumber(totalAddresses) + ')';
+
+        // Binary table
+        const rows = [
+          { name: 'IP Address', dec: maskToDotted(ipInt), val: ipInt },
+          { name: 'Subnet Mask', dec: maskToDotted(maskInt) + '  (/' + prefix + ')', val: maskInt },
+          { name: 'Network Address', dec: maskToDotted(networkInt), val: networkInt },
+          { name: 'Broadcast Address', dec: maskToDotted(broadcastInt), val: broadcastInt },
+          { name: 'Wildcard Mask', dec: maskToDotted(wildcardInt), val: wildcardInt }
+        ];
+        const tbody = document.getElementById('binaryTableBody');
+        tbody.innerHTML = '';
+        rows.forEach(function (r) {
+          const tr = document.createElement('tr');
+          tr.innerHTML =
+            '<td class="name-cell">' + escapeHtml(r.name) + '</td>' +
+            '<td class="mono">' + escapeHtml(r.dec) + '</td>' +
+            '<td class="bin">' + colorizeBinary(r.val, prefix) + '</td>';
+          tbody.appendChild(tr);
+        });
+        document.getElementById('legendNetBits').textContent = String(prefix);
+        document.getElementById('legendHostBits').textContent = String(hostBits);
+
+        // Step 2.1
+        document.getElementById('stepMaskText').innerHTML =
+          'Prefix <span class="mono">/' + prefix + '</span> หมายถึง มี Network bits <span class="mono" style="color:#1477a8;font-weight:700;">' + prefix + '</span> บิต (เป็น 1) ' +
+          'และ Host bits <span class="mono" style="color:#d97706;font-weight:700;">' + hostBits + '</span> บิต (เป็น 0) รวม 32 บิต';
+        document.getElementById('stepMaskFormula').innerHTML =
+          '<span class="dim">Prefix /' + prefix + '  =&gt;  </span>' +
+          '<span class="hl-net">' + '1'.repeat(prefix) + '</span>' +
+          '<span class="hl-host">' + '0'.repeat(hostBits) + '</span>' +
+          '<br><span class="dim">จัดเป็น 4 ออกเต็ต =&gt; </span>' + maskBinary +
+          '<br><span class="dim">Subnet Mask      = </span><b>' + maskToDotted(maskInt) + '</b>';
+
+        // Step 2.2
+        let andLines = '';
+        andLines += '<div><span class="dim">IP Address      : </span>' + colorizeBinary(ipInt, prefix) + '  <span class="dim">(' + maskToDotted(ipInt) + ')</span></div>';
+        andLines += '<div><span class="dim">Subnet Mask     : </span>' + colorizeBinary(maskInt, prefix) + '  <span class="dim">(' + maskToDotted(maskInt) + ')</span></div>';
+        andLines += '<div><span class="dim">                  ' + '-------------------------------------------------' + '  AND</span></div>';
+        andLines += '<div><span class="dim">Network Address : </span>' + colorizeBinary(networkInt, prefix) + '  <span class="dim">= <b style="color:#163f5a;">' + maskToDotted(networkInt) + '</b></span></div>';
+        document.getElementById('stepAndFormula').innerHTML = andLines;
+
+        const ipO = intToOctets(ipInt);
+        const mO = intToOctets(maskInt);
+        const nO = intToOctets(networkInt);
+        const noteParts = [];
+        for (let i = 0; i < 4; i++) {
+          noteParts.push('ออกเต็ต ' + (i + 1) + ': ' + ipO[i] + ' AND ' + mO[i] + ' = ' + nO[i]);
+        }
+        document.getElementById('stepAndNote').innerHTML = '<b>คิดรายออกเต็ต:</b> ' + noteParts.join(' &nbsp;|&nbsp; ');
+
+        // Step 2.3
+        document.getElementById('stepWildcardFormula').innerHTML =
+          '<span class="dim">Wildcard = 255.255.255.255 - Subnet Mask</span><br>' +
+          '<span class="dim">         = 255.255.255.255 - ' + maskToDotted(maskInt) + '</span><br>' +
+          '<span class="dim">         = </span><b>' + maskToDotted(wildcardInt) + '</b><br>' +
+          '<span class="dim">Binary   = </span>' + wildcardBinary;
+
+        // Step 2.4
+        document.getElementById('stepBroadcastFormula').innerHTML =
+          '<span class="dim">Broadcast = Network Address OR Wildcard Mask</span><br>' +
+          '<span class="dim">          = ' + maskToDotted(networkInt) + ' OR ' + maskToDotted(wildcardInt) + '</span><br>' +
+          '<div style="margin-top:6px;"><span class="dim">Network   : </span>' + colorizeBinary(networkInt, prefix) + '</div>' +
+          '<div><span class="dim">Wildcard  : </span>' + colorizeBinary(wildcardInt, prefix) + '</div>' +
+          '<div><span class="dim">            -------------------------------------------------  OR</span></div>' +
+          '<div><span class="dim">Broadcast : </span>' + colorizeBinary(broadcastInt, prefix) + '  <span class="dim">= <b style="color:#163f5a;">' + maskToDotted(broadcastInt) + '</b></span></div>';
+
+        // Step 2.5
+        let hostText = '';
+        if (prefix === 32) {
+          hostText = 'Prefix /32 มี Host bits = 0 บิต ใช้ระบุ Host เดียว 1 เครื่อง';
+        } else if (prefix === 31) {
+          hostText = 'Prefix /31 มี Host bits = 1 บิต ใช้เป็น point-to-point link (RFC 3021) โดย Address ทั้ง 2 ตัวใช้งานได้';
+        } else {
+          hostText = 'จำนวน Address ทั้งหมดใน Subnet = 2<sup>' + hostBits + '</sup> = ' + formatNumber(totalAddresses) + ' Address และต้องหัก 2 Address (Network และ Broadcast) เพื่อให้ได้จำนวน Host ที่ใช้งานได้จริง';
+        }
+        document.getElementById('stepHostText').innerHTML = hostText;
+
+        let hostFormula = '';
+        hostFormula += '<span class="dim">Host bits (h)          = 32 - ' + prefix + ' = ' + hostBits + '</span><br>';
+        hostFormula += '<span class="dim">Total Addresses        = 2^h = 2^' + hostBits + ' = </span><b>' + formatNumber(totalAddresses) + '</b><br>';
+        if (prefix <= 30) {
+          hostFormula += '<span class="dim">Usable Hosts           = 2^' + hostBits + ' - 2 = ' + formatNumber(totalAddresses) + ' - 2 = </span><b>' + formatNumber(usableHosts) + '</b><br>';
+          hostFormula += '<span class="dim">First Usable Host      = Network Address + 1   = ' + maskToDotted(networkInt) + ' + 1 = </span><b>' + firstHostStr + '</b><br>';
+          hostFormula += '<span class="dim">Last Usable Host       = Broadcast Address - 1 = ' + maskToDotted(broadcastInt) + ' - 1 = </span><b>' + lastHostStr + '</b>';
+        } else if (prefix === 31) {
+          hostFormula += '<span class="dim">Usable Hosts (RFC3021) = 2</span><br>';
+          hostFormula += '<span class="dim">Host 1                 = </span><b>' + firstHostStr + '</b><br>';
+          hostFormula += '<span class="dim">Host 2                 = </span><b>' + lastHostStr + '</b>';
+        } else {
+          hostFormula += '<span class="dim">Usable Host            = </span><b>' + firstHostStr + '</b> <span class="dim">(host route)</span>';
+        }
+        document.getElementById('stepHostFormula').innerHTML = hostFormula;
+
+        const hostNoteEl = document.getElementById('stepHostNote');
+        if (rangeNote) {
+          hostNoteEl.style.display = 'block';
+          hostNoteEl.innerHTML = '<b>หมายเหตุ:</b> ' + escapeHtml(rangeNote);
+        } else {
+          hostNoteEl.style.display = 'none';
+          hostNoteEl.textContent = '';
+        }
+
+        // Detail tables
+        const left = [
+          ['IP Address ที่กรอก', maskToDotted(ipInt)],
+          ['IP Address (Binary)', ipBinary],
+          ['Prefix (CIDR)', '/' + prefix],
+          ['Subnet Mask', maskToDotted(maskInt)],
+          ['Subnet Mask (Binary)', maskBinary],
+          ['Wildcard Mask', maskToDotted(wildcardInt)],
+          ['Network Address', maskToDotted(networkInt) + ' /' + prefix],
+          ['Broadcast Address', maskToDotted(broadcastInt)]
+        ];
+        const right = [
+          ['First Usable Host', firstHostStr],
+          ['Last Usable Host', lastHostStr],
+          ['จำนวน Address ทั้งหมด', formatNumber(totalAddresses)],
+          ['จำนวน Usable Hosts', formatNumber(usableHosts)],
+          ['จำนวน Host Bits', hostBits + ' บิต'],
+          ['จำนวน Network Bits', prefix + ' บิต'],
+          ['IP Class (ตามค่าเดิม)', 'Class ' + ipClass.cls],
+          ['ประเภท IP', ipType]
+        ];
+
+        function fillKV(tbodyId, items) {
+          const tb = document.getElementById(tbodyId);
+          tb.innerHTML = '';
+          items.forEach(function (item) {
+            const tr = document.createElement('tr');
+            const td1 = document.createElement('td');
+            const td2 = document.createElement('td');
+            td1.textContent = item[0];
+            td2.textContent = item[1];
+            tr.appendChild(td1);
+            tr.appendChild(td2);
+            tb.appendChild(tr);
+          });
+        }
+        fillKV('detailTableLeft', left);
+        fillKV('detailTableRight', right);
+
+        // Range visualization
+        const total = totalAddresses;
+        const ipOffset = ((ipInt - networkInt) >>> 0); // position within subnet
+        let usableStartOffset, usableEndOffset;
+        if (prefix >= 31) {
+          usableStartOffset = 0;
+          usableEndOffset = total;
+        } else {
+          usableStartOffset = 1;
+          usableEndOffset = total - 1;
+        }
+        const safeTotal = total > 0 ? total : 1;
+        const pctStart = (usableStartOffset / safeTotal) * 100;
+        const pctWidth = ((usableEndOffset - usableStartOffset) / safeTotal) * 100;
+        const pctMarker = ((ipOffset + 0.5) / safeTotal) * 100;
+
+        const usableEl = document.getElementById('rangeUsable');
+        usableEl.style.left = pctStart + '%';
+        usableEl.style.width = Math.max(0, pctWidth) + '%';
+
+        const markerEl = document.getElementById('rangeMarker');
+        const clampedMarker = Math.min(100, Math.max(0, pctMarker));
+        markerEl.style.left = clampedMarker + '%';
+
+        document.getElementById('rangeStartLabel').textContent = maskToDotted(networkInt) + ' (Network)';
+        document.getElementById('rangeEndLabel').textContent = maskToDotted(broadcastInt) + ' (Broadcast)';
+
+        let rangeHtml = '';
+        rangeHtml += '<b>ช่วง Subnet:</b> <span class="mono">' + maskToDotted(networkInt) + '</span> - <span class="mono">' + maskToDotted(broadcastInt) + '</span> &nbsp;(ทั้งหมด ' + formatNumber(totalAddresses) + ' address)<br>';
+        rangeHtml += '<b>ช่วง Host ที่ใช้ได้:</b> <span class="mono">' + firstHostStr + '</span> - <span class="mono">' + lastHostStr + '</span> &nbsp;(' + formatNumber(usableHosts) + ' host)<br>';
+        rangeHtml += '<b>IP ที่กรอก:</b> <span class="mono">' + maskToDotted(ipInt) + '</span> &nbsp;=>&nbsp; ';
+        if (ipInt === networkInt && prefix <= 30) {
+          rangeHtml += '<span class="badge badge-gray">เป็น Network Address</span> <span style="color:#6a7d8f;">(ใช้ระบุเครือข่าย ไม่ใช้เป็น Host)</span>';
+        } else if (ipInt === broadcastInt && prefix <= 30) {
+          rangeHtml += '<span class="badge badge-gray">เป็น Broadcast Address</span> <span style="color:#6a7d8f;">(ใช้กระจายข้อมูล ไม่ใช้เป็น Host)</span>';
+        } else {
+          rangeHtml += '<span class="badge badge-green">เป็น Host Address ที่ใช้งานได้</span> <span style="color:#6a7d8f;">อยู่ใน Subnet นี้</span>';
+        }
+        document.getElementById('rangeFormula').innerHTML = rangeHtml;
+
+        results.classList.add('show');
+      }
+
+      function randomExample() {
+        const examples = [
+          { ip: '192.168.10.130', prefix: 25 },
+          { ip: '10.0.5.200', prefix: 22 },
+          { ip: '172.16.45.77', prefix: 20 },
+          { ip: '192.168.1.10', prefix: 26 },
+          { ip: '200.100.50.33', prefix: 27 },
+          { ip: '10.10.10.10', prefix: 8 },
+          { ip: '172.20.100.5', prefix: 30 },
+          { ip: '192.168.0.1', prefix: 24 },
+          { ip: '8.8.8.8', prefix: 32 },
+          { ip: '203.0.113.75', prefix: 28 },
+          { ip: '10.1.2.3', prefix: 31 }
+        ];
+        const pick = examples[Math.floor(Math.random() * examples.length)];
+        ipInput.value = pick.ip;
+        prefixInput.value = String(pick.prefix);
+        calc();
+      }
+
+      calcBtn.addEventListener('click', calc);
+      exampleBtn.addEventListener('click', randomExample);
+      ipInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          calc();
+        }
+      });
+      prefixInput.addEventListener('change', calc);
+
+      // Initial calculation
+      calc();
+    })();
+  </script>
+</body>
+</html>
