@@ -341,6 +341,8 @@
       font-weight: 600;
       padding: 0.15rem 0.4rem;
     }
+    .formula-note { margin: 0.6rem 0 0.2rem 0; }
+    .flow-arrow { color: var(--primary); font-weight: 700; padding: 0 0.15rem; }
     .code-block {
       background: var(--bg-surface);
       border: 1px solid var(--border-color);
@@ -590,6 +592,109 @@
     .spof-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0.6rem; }
     .spof-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.8rem; font-size: 0.78rem; }
     .spof-card h6 { font-family: var(--font-display); font-size: 0.82rem; margin: 0.3rem 0; }
+
+    /* FIGURE 6.6 REFINED DIAGRAM */
+    .bia-timeline-diagram { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 10px; padding: 1.2rem; margin-bottom: 1rem; }
+    .bia-timeline-legend { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.5rem; margin-bottom: 1rem; }
+    .bia-legend-item { font-size: 0.78rem; color: var(--text-muted); display: flex; align-items: flex-start; gap: 0.45rem; background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 6px; padding: 0.45rem 0.6rem; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 0.25rem; flex-shrink: 0; }
+    .bia-legend-item.rpo .legend-dot { background: var(--amber); }
+    .bia-legend-item.rto .legend-dot { background: var(--cyan); }
+    .bia-legend-item.mtd .legend-dot { background: var(--rose); }
+    .bia-timeline-track { overflow-x: auto; padding-bottom: 0.4rem; }
+    .bia-track-row { display: flex; align-items: stretch; gap: 0; min-width: 980px; }
+    .bia-node { width: 150px; min-width: 150px; text-align: center; padding: 0.4rem 0.3rem; }
+    .bia-node-icon { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.45rem auto; font-size: 1.2rem; border: 2px solid var(--border-color); background: var(--bg-surface); }
+    .bia-node-icon.backup { border-color: var(--amber); background: var(--amber-light); }
+    .bia-node-icon.disaster { border-color: var(--rose); background: var(--rose-light); }
+    .bia-node-icon.recovery { border-color: var(--emerald); background: var(--emerald-light); }
+    .bia-node-icon.mtd { border-color: var(--rose); background: var(--rose-light); }
+    .bia-node-title { font-family: var(--font-display); font-weight: 700; font-size: 0.84rem; line-height: 1.3; }
+    .bia-node-sub { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.2rem; line-height: 1.35; }
+    .bia-gap { flex: 1; min-width: 120px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; padding: 0 0.2rem 0.2rem 0.2rem; position: relative; }
+    .bia-gap-arrow { width: 100%; height: 4px; border-radius: 4px; position: relative; margin-bottom: 0.55rem; }
+    .bia-gap-arrow::before, .bia-gap-arrow::after { content: ''; position: absolute; top: 50%; width: 8px; height: 8px; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); }
+    .bia-gap-arrow::before { left: -2px; transform: translateY(-50%) rotate(225deg); }
+    .bia-gap-arrow::after { right: -2px; }
+    .bia-gap-arrow.rpo { background: var(--amber); color: var(--amber); }
+    .bia-gap-arrow.rto { background: var(--cyan); color: var(--cyan); }
+    .bia-gap-arrow.buffer { background: var(--emerald); color: var(--emerald); opacity: 0.7; }
+    .bia-gap-label { font-size: 0.76rem; font-weight: 700; text-align: center; line-height: 1.25; font-family: var(--font-display); }
+    .bia-gap-label small { display: block; font-weight: 500; font-family: var(--font-body); color: var(--text-muted); margin-top: 0.15rem; }
+    .bia-gap-label.rpo { color: var(--amber); }
+    .bia-gap-label.rto { color: var(--cyan); }
+    .bia-gap-label.buffer { color: var(--emerald); }
+    .bia-span-rows { margin-top: 0.9rem; display: flex; flex-direction: column; gap: 0.45rem; min-width: 980px; }
+    .bia-span-row { display: flex; align-items: center; min-height: 34px; }
+    .bia-span-bar { border-radius: 6px; padding: 0.35rem 0.6rem; font-size: 0.74rem; font-weight: 600; border: 1px solid transparent; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bia-span-bar.rpo { background: var(--amber-light); color: var(--amber); border-color: rgba(217,119,6,0.25); }
+    .bia-span-bar.rto { background: var(--cyan-light); color: var(--cyan); border-color: rgba(8,145,178,0.25); }
+    .bia-span-bar.mtd { background: var(--rose-light); color: var(--rose); border-color: rgba(225,29,72,0.25); }
+    .bia-span-spacer { min-width: 0; }
+    .bia-rule-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+    .bia-rule-card { border-radius: 8px; padding: 0.85rem 1rem; border: 1px solid var(--border-color); background: var(--bg-surface); }
+    .bia-rule-card.good { border-left: 4px solid var(--emerald); }
+    .bia-rule-card.warn { border-left: 4px solid var(--amber); }
+    .bia-rule-title { font-family: var(--font-display); font-weight: 700; font-size: 0.86rem; margin-bottom: 0.3rem; }
+    .bia-rule-formula { margin-bottom: 0.3rem; }
+    .bia-rule-formula code { font-size: 0.85rem; }
+    .bia-rule-note { font-size: 0.78rem; color: var(--text-muted); line-height: 1.45; }
+    .spof-section-title { font-family: var(--font-display); font-weight: 700; font-size: 0.95rem; margin: 0.2rem 0 0.7rem 0; color: var(--text-main); }
+    @media (max-width: 992px) {
+      .bia-timeline-diagram { padding: 1rem; }
+    }
+
+    /* FIGURE 6.6 FLOW DIAGRAM (clearer layout) */
+    .bia-flow { overflow-x: auto; padding-bottom: 0.25rem; }
+    .bia-flow-grid {
+      min-width: 1040px;
+      display: grid;
+      grid-template-columns: 150px 1.1fr 150px 1.1fr 150px 0.9fr 150px;
+      grid-template-rows: auto auto;
+      gap: 0.6rem 0.35rem;
+      align-items: start;
+    }
+    .bia-phase-label {
+      font-family: var(--font-code);
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      padding: 0.35rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-muted);
+      justify-self: center;
+      white-space: nowrap;
+    }
+    .bia-phase-label.before { grid-column: 1 / span 2; }
+    .bia-phase-label.event { grid-column: 3; }
+    .bia-phase-label.after { grid-column: 4 / span 4; color: var(--primary); border-color: var(--primary-border-soft); background: var(--primary-glow); }
+    .bia-flow-grid .bia-node { width: auto; min-width: 0; padding: 0.4rem 0.25rem; }
+    .bia-node.disaster-node .bia-node-title { color: var(--rose); }
+    .bia-connector { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding-top: 0.25rem; min-width: 0; }
+    .bia-connector-top { font-size: 0.68rem; color: var(--text-muted); margin-bottom: 0.35rem; font-weight: 600; }
+    .bia-connector-line { width: 100%; display: flex; align-items: center; gap: 0; margin-bottom: 0.45rem; }
+    .bia-connector-line .line { flex: 1; height: 4px; border-radius: 4px; background: currentColor; opacity: 0.9; }
+    .bia-connector-line .arrow { width: 0; height: 0; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+    .bia-connector-line .arrow.left { border-right: 8px solid currentColor; margin-right: -1px; }
+    .bia-connector-line .arrow.right { border-left: 8px solid currentColor; margin-left: -1px; }
+    .bia-connector.rpo { color: var(--amber); }
+    .bia-connector.rto { color: var(--cyan); }
+    .bia-connector.buffer { color: var(--emerald); }
+    .bia-connector-main { font-family: var(--font-display); font-size: 0.95rem; font-weight: 800; line-height: 1.1; }
+    .bia-connector-sub { font-size: 0.72rem; color: var(--text-muted); text-align: center; line-height: 1.35; margin-top: 0.2rem; max-width: 160px; }
+    .bia-metric-bands { margin-top: 1rem; border-top: 1px dashed var(--border-color); padding-top: 0.9rem; min-width: 1040px; }
+    .bia-band-label { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); margin-bottom: 0.5rem; font-family: var(--font-code); text-transform: uppercase; letter-spacing: 0.03em; }
+    .bia-band-track { display: grid; grid-template-columns: 1.1fr 1.1fr 1.4fr; gap: 0.6rem; }
+    .bia-band { border-radius: 8px; padding: 0.6rem 0.75rem; font-size: 0.76rem; font-weight: 600; line-height: 1.45; border: 1px solid transparent; }
+    .bia-band.rpo { background: var(--amber-light); color: var(--amber); border-color: rgba(217,119,6,0.25); }
+    .bia-band.rto { background: var(--cyan-light); color: var(--cyan); border-color: rgba(8,145,178,0.25); }
+    .bia-band.mtd { background: var(--rose-light); color: var(--rose); border-color: rgba(225,29,72,0.25); }
+    @media (max-width: 768px) {
+      .bia-connector-sub { max-width: 130px; }
+    }
 
     /* FIGURE 6.7: PYRAMID */
     .pyramid-wrapper { display: flex; flex-direction: column; gap: 0.6rem; }
@@ -1154,7 +1259,7 @@
 <h4 class="content-heading" id="sec-การเชื่อมโยงกับ-cmdb-และ-itil-v4-88">การเชื่อมโยงกับ CMDB และ ITIL v4:</h4>
 <p class="content-p">ในองค์กรขนาดใหญ่ ข้อมูลในทะเบียนสินทรัพย์จะถูกบูรณาการเข้ากับ <strong>Configuration Management Database (CMDB)</strong> ตามกรอบ ITIL v4 ซึ่งบันทึกรายการเป็น <strong>Configuration Items (CI)</strong> และเชื่อมโยงความสัมพันธ์ (Relationship Mapping) ระหว่างฮาร์ดแวร์ ซอฟต์แวร์ ฐานข้อมูล และบริการธุรกิจ เพื่อให้สามารถประเมินผลกระทบ (Change Impact Analysis) เมื่อมีการเปลี่ยนแปลงหรือเกิดเหตุขัดข้องได้อย่างแม่นยำ</p>
 <h4 class="content-heading" id="sec-การติดป้ายกำกับสินทรัพย์-asset-tagging-91">การติดป้ายกำกับสินทรัพย์ (Asset Tagging):</h4>
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>Physical Tagging:</strong> การติดแผ่นป้ายบาร์โค้ด (Barcode), คิวอาร์โค้ด (QR Code) หรือชิป RFID ที่ตัวเครื่องเซิร์ฟเวอร์และอุปกรณ์เครือข่าย เพื่อให้ตรวจสอบการเคลื่อนย้ายและตรวจนับได้ง่าย</li>
 <li><strong>Logical Tagging:</strong> การกำหนด Metadata Tag บนระบบคลาวด์ เช่น บน AWS/Azure ต้องระบุแท็ก <code>Owner: Registrar_Office</code>, <code>Environment: Production</code>, <code>DataClassification: Confidential</code>, <code>CostCenter: EDU-01</code> เพื่อควบคุมสิทธิ์และการคิดต้นทุน</li>
 </ul>
@@ -1204,9 +1309,9 @@
 </div>
 
 <h4 class="content-heading" id="sec-เปรียบเทียบข้ามมาตรฐาน-iso-27001-vs-กฎหมายคุ้มครองข้อมูลส่วนบุคคล-pdpa-116">เปรียบเทียบข้ามมาตรฐาน: ISO 27001 vs กฎหมายคุ้มครองข้อมูลส่วนบุคคล (PDPA):</h4>
-<ul class="content-list ">
-<li><strong>Asset Owner (ISO 27001)</strong> <code class="math-tex">\approx</code> <strong>Data Controller (ผู้ควบคุมข้อมูลส่วนบุคคล ตาม PDPA):</strong> มีอำนาจตัดสินใจเกี่ยวกับการเก็บรวบรวม ใช้ หรือเปิดเผยข้อมูล และเป็นผู้รับผิดชอบตามกฎหมาย</li>
-<li><strong>Asset Custodian (ISO 27001)</strong> <code class="math-tex">\approx</code> <strong>Data Processor (ผู้ประมวลผลข้อมูลส่วนบุคคล ตาม PDPA):</strong> ดำเนินการประมวลผล จัดเก็บ หรือดูแลรักษาตามคำสั่งหรือในนามของผู้ควบคุมข้อมูลส่วนบุคคล</li>
+<ul class="content-list">
+<li><strong>Asset Owner (ISO 27001)</strong> <span class="flow-arrow">&asymp;</span> <strong>Data Controller (ผู้ควบคุมข้อมูลส่วนบุคคล ตาม PDPA):</strong> มีอำนาจตัดสินใจเกี่ยวกับการเก็บรวบรวม ใช้ หรือเปิดเผยข้อมูล และเป็นผู้รับผิดชอบตามกฎหมาย</li>
+<li><strong>Asset Custodian (ISO 27001)</strong> <span class="flow-arrow">&asymp;</span> <strong>Data Processor (ผู้ประมวลผลข้อมูลส่วนบุคคล ตาม PDPA):</strong> ดำเนินการประมวลผล จัดเก็บ หรือดูแลรักษาตามคำสั่งหรือในนามของผู้ควบคุมข้อมูลส่วนบุคคล</li>
 </ul>
 <h4 class="content-heading" id="sec-วงจรการทบทวนและการปลดระวางสินทรัพย์-decommissioning-workflow-120">วงจรการทบทวนและการปลดระวางสินทรัพย์ (Decommissioning Workflow):</h4>
 <p class="content-p">กระบวนการปลดระวางสินทรัพย์สารสนเทศต้องดำเนินการผ่าน 6 ขั้นตอนอย่างเป็นระบบ:</p>
@@ -1310,79 +1415,138 @@
     <div class="figure-tag">FIGURE 6.6</div>
     <div class="figure-title">เส้นเวลาความต่อเนื่องทางธุรกิจ: MTD, RTO, RPO และการวิเคราะห์ SPOF</div>
   </div>
-  <div class="timeline-visual">
-    <div class="tv-bar-container">
-      <div class="tv-disaster-marker">
-        <div class="marker-flag">💥 จุดเกิดภัยพิบัติ / ระบบล่ม</div>
-        <div class="marker-line"></div>
+
+  <div class="bia-timeline-diagram">
+    <div class="bia-timeline-legend">
+      <div class="bia-legend-item rpo"><span class="legend-dot"></span><strong>RPO</strong> = ยอมให้ข้อมูลสูญหายย้อนหลังได้แค่ไหน (วัดจากจุดล่มย้อนกลับไปหา Backup ล่าสุด)</div>
+      <div class="bia-legend-item rto"><span class="legend-dot"></span><strong>RTO</strong> = ต้องกู้ระบบ/บริการให้กลับมาใช้ได้ภายในเวลาเท่าใด (หลังเกิดเหตุ)</div>
+      <div class="bia-legend-item mtd"><span class="legend-dot"></span><strong>MTD</strong> = ธุรกิจทนให้ระบบล่มได้สูงสุดไม่เกินเท่าใด (เพดานเวลาสูงสุด)</div>
+    </div>
+
+    <div class="bia-flow" aria-label="BIA timeline diagram">
+      <div class="bia-flow-grid">
+        <div class="bia-phase-label before">ก่อนเกิดเหตุ</div>
+        <div class="bia-phase-label event">จุดเกิดเหตุ</div>
+        <div class="bia-phase-label after">หลังเกิดเหตุ</div>
+
+        <div class="bia-node">
+          <div class="bia-node-icon backup">🗂️</div>
+          <div class="bia-node-title">Backup ล่าสุด</div>
+          <div class="bia-node-sub">ข้อมูลที่กู้คืนได้ปลอดภัยสุด</div>
+        </div>
+
+        <div class="bia-connector rpo">
+          <div class="bia-connector-top">มองย้อนกลับ</div>
+          <div class="bia-connector-line"><span class="arrow left"></span><span class="line"></span><span class="arrow right"></span></div>
+          <div class="bia-connector-main">RPO</div>
+          <div class="bia-connector-sub">ช่วงข้อมูลที่อาจสูญหาย</div>
+        </div>
+
+        <div class="bia-node disaster-node">
+          <div class="bia-node-icon disaster">💥</div>
+          <div class="bia-node-title">เกิดเหตุล่ม</div>
+          <div class="bia-node-sub">Disaster / Outage เริ่มต้น</div>
+        </div>
+
+        <div class="bia-connector rto">
+          <div class="bia-connector-top">มองไปข้างหน้า</div>
+          <div class="bia-connector-line"><span class="arrow left"></span><span class="line"></span><span class="arrow right"></span></div>
+          <div class="bia-connector-main">RTO</div>
+          <div class="bia-connector-sub">เวลาที่ใช้กู้ระบบ/บริการ</div>
+        </div>
+
+        <div class="bia-node">
+          <div class="bia-node-icon recovery">✅</div>
+          <div class="bia-node-title">ระบบกลับมาใช้ได้</div>
+          <div class="bia-node-sub">Service Restored</div>
+        </div>
+
+        <div class="bia-connector buffer">
+          <div class="bia-connector-top">ควรเหลือเผื่อ</div>
+          <div class="bia-connector-line"><span class="arrow left"></span><span class="line"></span><span class="arrow right"></span></div>
+          <div class="bia-connector-main">Buffer</div>
+          <div class="bia-connector-sub">ช่องว่างความปลอดภัยก่อนชน MTD</div>
+        </div>
+
+        <div class="bia-node">
+          <div class="bia-node-icon mtd">🛑</div>
+          <div class="bia-node-title">ถึงขีดจำกัด MTD</div>
+          <div class="bia-node-sub">เกินจุดนี้ = กระทบธุรกิจรุนแรง/กู้คืนยาก</div>
+        </div>
       </div>
-      <div class="tv-spans">
-        <div class="tv-rpo-span">
-          <div class="span-label">◀── RPO (ข้อมูลสูญหายสูงสุดที่ยอมรับได้) ──▶</div>
-          <div class="span-sub">จุด Backup ล่าสุด ถึง เวลาล่ม</div>
-        </div>
-        <div class="tv-rto-span">
-          <div class="span-label">◀────── RTO (เป้าหมายเวลากู้ระบบ) ──────▶</div>
-          <div class="span-sub">ระบบต้องกลับมาเปิดบริการได้</div>
-        </div>
-        <div class="tv-mtd-span">
-          <div class="span-label">◀───────────── MTD (เวลาล่มสูงสุดที่ธุรกิจทนได้) ─────────────▶</div>
-          <div class="span-sub">หากเกินเวลานี้ = องค์กรเสียหายกู้คืนไม่ได้ / ล้มละลาย</div>
+
+      <div class="bia-metric-bands">
+        <div class="bia-band-label">แถบสรุปความหมาย</div>
+        <div class="bia-band-track">
+          <div class="bia-band rpo">RPO: วัด "ข้อมูล" ที่สูญหายได้ (ย้อนหลังจากเหตุล่ม)</div>
+          <div class="bia-band rto">RTO: วัด "เวลา" ที่ใช้กู้ระบบให้กลับมา (หลังเหตุล่ม)</div>
+          <div class="bia-band mtd">MTD: เพดานเวลาสูงสุดที่ธุรกิจทนได้ (RTO ต้องไม่เกิน)</div>
         </div>
       </div>
     </div>
-    <div class="tv-golden-rule">
-      <strong>กฎเหล็กทางวิศวกรรมความต่อเนื่อง:</strong> <code>RTO &lt; MTD</code> เสมอ! และ <code>RPO</code> กำหนดความถี่ของการสำรองข้อมูล
+
+    <div class="bia-rule-cards">
+      <div class="bia-rule-card good">
+        <div class="bia-rule-title">✅ กฎเหล็ก</div>
+        <div class="bia-rule-formula"><code>RTO &lt; MTD</code></div>
+        <div class="bia-rule-note">ต้องกู้ระบบให้เสร็จก่อนถึงขีดจำกัดที่ธุรกิจทนได้เสมอ และควรมี Buffer เผื่อความล่าช้า</div>
+      </div>
+      <div class="bia-rule-card warn">
+        <div class="bia-rule-title">📌 การตีความ RPO</div>
+        <div class="bia-rule-formula"><code>RPO ต่ำ</code> = สำรองถี่ขึ้น / สูญเสียน้อย</div>
+        <div class="bia-rule-note">เช่น RPO 15 นาที ต้องมี backup/replication ถี่มากกว่า RPO 24 ชั่วโมง</div>
+      </div>
     </div>
   </div>
 
+  <div class="spof-section-title">การวิเคราะห์จุดล้มเหลวเดี่ยว (Single Point of Failure: SPOF)</div>
   <div class="spof-grid">
     <div class="spof-card">
       <span class="spof-icon">⚡</span>
       <h6>Hardware SPOF</h6>
-      <p>มี Power Supply ตัวเดียว ➔ <strong>แก้:</strong> 2x Redundant PSU คนละเฟส</p>
+      <p>มี Power Supply ตัวเดียว <span class="flow-arrow">&rarr;</span> <strong>แก้:</strong> 2x Redundant PSU คนละเฟส</p>
     </div>
     <div class="spof-card">
       <span class="spof-icon">🌐</span>
       <h6>Network SPOF</h6>
-      <p>เน็ตจาก ISP เจ้าเดียว ➔ <strong>แก้:</strong> Dual Leased Line ต่าง ISP (BGP)</p>
+      <p>เน็ตจาก ISP เจ้าเดียว <span class="flow-arrow">&rarr;</span> <strong>แก้:</strong> Dual Leased Line ต่าง ISP (BGP)</p>
     </div>
     <div class="spof-card">
       <span class="spof-icon">💾</span>
       <h6>Storage SPOF</h6>
-      <p>ฮาร์ดดิสก์ลูกเดียว ➔ <strong>แก้:</strong> RAID 6 / 10 + Dual Controller</p>
+      <p>ฮาร์ดดิสก์ลูกเดียว <span class="flow-arrow">&rarr;</span> <strong>แก้:</strong> RAID 6 / 10 + Dual Controller</p>
     </div>
     <div class="spof-card">
       <span class="spof-icon">🏢</span>
       <h6>Facility SPOF</h6>
-      <p>Data Center จุดเดียว ➔ <strong>แก้:</strong> จัดตั้ง DR Site ห่าง 30-50 กม.</p>
+      <p>Data Center จุดเดียว <span class="flow-arrow">&rarr;</span> <strong>แก้:</strong> จัดตั้ง DR Site ห่าง 30-50 กม.</p>
     </div>
     <div class="spof-card">
       <span class="spof-icon">👤</span>
       <h6>Human SPOF</h6>
-      <p>DBA รู้รหัสเพียงคนเดียว ➔ <strong>แก้:</strong> Runbook, Dual Control, Succession Plan</p>
+      <p>DBA รู้รหัสเพียงคนเดียว <span class="flow-arrow">&rarr;</span> <strong>แก้:</strong> Runbook, Dual Control, Succession Plan</p>
     </div>
   </div>
   <div class="figure-caption">
-    <strong>แผนภาพที่ 6.6:</strong> การเชื่อมโยงดัชนีชี้วัด BIA (Business Impact Analysis) และ 5 มิติของการขจัดจุดล้มเหลวเดี่ยว (SPOF)
+    <strong>แผนภาพที่ 6.6:</strong> ไดอะแกรมเส้นเวลาความต่อเนื่องทางธุรกิจ แยกชัดว่า RPO คือช่วงข้อมูลที่สูญหายได้ (ย้อนก่อนเกิดเหตุ) ส่วน RTO คือเวลาที่ใช้กู้ระบบและ MTD คือเพดานเวลาสูงสุด (หลังเกิดเหตุ) โดยต้องกู้ระบบให้เสร็จก่อนถึง MTD พร้อมตัวอย่างการขจัด SPOF 5 มิติ
   </div>
 </div>
 
 <ol class="content-list ordered">
 <li><strong>Maximum Tolerable Downtime (MTD):</strong> ระยะเวลาหยุดทำงานสูงสุดที่องค์กร <strong>"สามารถทนรับได้"</strong> ก่อนที่ธุรกิจหรือพันธกิจจะได้รับความเสียหายอย่างกู้คืนไม่ได้ (Unacceptable Damage) หากระบบหยุดทำงานนานเกิน MTD องค์กรอาจถูกเพิกถอนใบอนุญาต สูญเสียสถานะทางธุรกิจ หรือล้มละลาย</li>
-<li><strong>Recovery Time Objective (RTO):</strong> ระยะเวลาเป้าหมายที่กำหนดให้ <strong>"ระบบต้องถูกกู้คืนจนสามารถกลับมาเปิดให้บริการได้ตามปกติ"</strong> 
-<p class="content-p">   $<code class="math-tex">\text{เงื่อนไขสำคัญทางวิศวกรรม:} \quad \mathbf{RTO < MTD} \quad \text{เสมอ}</code>$</p>
+<li><strong>Recovery Time Objective (RTO):</strong> ระยะเวลาเป้าหมายที่กำหนดให้ <strong>"ระบบต้องถูกกู้คืนจนสามารถกลับมาเปิดให้บริการได้ตามปกติ"</strong>
+<p class="content-p formula-note"><code class="math-tex">เงื่อนไขสำคัญทางวิศวกรรม: RTO &lt; MTD เสมอ</code></p>
 </li>
 <li><strong>Recovery Point Objective (RPO):</strong> จุดเวลาเป้าหมายของการสูญเสียข้อมูลสูงสุดที่ยอมรับได้ หรือ <strong>"ปริมาณข้อมูลที่ยอมให้สูญหายได้ในรูปของระยะเวลา"</strong> เช่น หากกำหนด RPO = 1 ชั่วโมง หมายความว่าเมื่อระบบล่ม ข้อมูลที่สร้างขึ้นในชั่วโมงที่ผ่านมาอาจสูญหายได้ แต่องค์กรต้องมีระบบสำรองข้อมูลที่ทำให้สูญหายไม่เกิน 1 ชั่วโมง (ต้องสำรองข้อมูลทุก 1 ชั่วโมง หรือทำ Real-time Database Replication)</li>
 <li><strong>Single Point of Failure (SPOF):</strong> องค์ประกอบ ฮาร์ดแวร์ ซอฟต์แวร์ เส้นทางเครือข่าย หรือบุคลากรใด ๆ ที่ <strong>หากชิ้นส่วนนี้หยุดทำงานเพียงชิ้นเดียว จะทำให้ระบบทั้งหมดล่มสลายลงทันที</strong></li>
 </ol>
 <h4 class="content-heading" id="sec-มิติของ-single-point-of-failure-spof-และแนวทางแก้ไข-163">มิติของ Single Point of Failure (SPOF) และแนวทางแก้ไข:</h4>
-<ul class="content-list ">
-<li><strong>Hardware SPOF:</strong> เซิร์ฟเวอร์มี Power Supply เพียงตัวเดียว <code class="math-tex">\rightarrow</code> แก้ด้วย Redundant Power Supply (2x PSU) เสียบไฟคนละเฟส</li>
-<li><strong>Network SPOF:</strong> มีลิงก์อินเทอร์เน็ตจาก ISP เพียงเจ้าเดียว <code class="math-tex">\rightarrow</code> แก้ด้วย Dual Multihomed ISP (เช่น ต่อทั้ง NT และ True) ผ่านโปรโตคอล BGP</li>
-<li><strong>Storage SPOF:</strong> ใช้ฮาร์ดดิสก์ลูกเดียวไม่มีสำรอง <code class="math-tex">\rightarrow</code> แก้ด้วย RAID 6 / RAID 10 และ Dual Storage Controller</li>
-<li><strong>Location/Facility SPOF:</strong> ศูนย์ข้อมูลตั้งอยู่ในพื้นที่น้ำท่วมถึงเพียงแห่งเดียว <code class="math-tex">\rightarrow</code> แก้ด้วยการจัดตั้งศูนย์ข้อมูลสำรอง (DR Site) ห่างออกไปอย่างน้อย 30-50 กิโลเมตร</li>
-<li><strong>Human SPOF (Key Person Dependency):</strong> มีผู้ดูแลระบบฐานข้อมูลเพียงคนเดียวที่รู้รหัสผ่าน Master Password และรู้วิธีกู้ระบบ <code class="math-tex">\rightarrow</code> แก้ด้วยการจัดทำคู่มือ Runbook, แบ่งสิทธิ์ตามหลัก Dual Control, และจัดทำแผนสืบทอดตำแหน่ง (Succession Planning)</li>
+<ul class="content-list">
+<li><strong>Hardware SPOF:</strong> เซิร์ฟเวอร์มี Power Supply เพียงตัวเดียว <span class="flow-arrow">&rarr;</span> แก้ด้วย Redundant Power Supply (2x PSU) เสียบไฟคนละเฟส</li>
+<li><strong>Network SPOF:</strong> มีลิงก์อินเทอร์เน็ตจาก ISP เพียงเจ้าเดียว <span class="flow-arrow">&rarr;</span> แก้ด้วย Dual Multihomed ISP (เช่น ต่อทั้ง NT และ True) ผ่านโปรโตคอล BGP</li>
+<li><strong>Storage SPOF:</strong> ใช้ฮาร์ดดิสก์ลูกเดียวไม่มีสำรอง <span class="flow-arrow">&rarr;</span> แก้ด้วย RAID 6 / RAID 10 และ Dual Storage Controller</li>
+<li><strong>Location/Facility SPOF:</strong> ศูนย์ข้อมูลตั้งอยู่ในพื้นที่น้ำท่วมถึงเพียงแห่งเดียว <span class="flow-arrow">&rarr;</span> แก้ด้วยการจัดตั้งศูนย์ข้อมูลสำรอง (DR Site) ห่างออกไปอย่างน้อย 30-50 กิโลเมตร</li>
+<li><strong>Human SPOF (Key Person Dependency):</strong> มีผู้ดูแลระบบฐานข้อมูลเพียงคนเดียวที่รู้รหัสผ่าน Master Password และรู้วิธีกู้ระบบ <span class="flow-arrow">&rarr;</span> แก้ด้วยการจัดทำคู่มือ Runbook, แบ่งสิทธิ์ตามหลัก Dual Control, และจัดทำแผนสืบทอดตำแหน่ง (Succession Planning)</li>
 </ul>
 <h4 class="content-heading" id="sec-การจัดระดับความสำคัญของสินทรัพย์-asset-criticality-tiers-170">การจัดระดับความสำคัญของสินทรัพย์ (Asset Criticality Tiers):</h4>
 <div class="table-container"><table class="content-table"><thead><tr><th>ระดับความสำคัญ</th><th>คำนิยามและผลกระทบต่อภารกิจ</th><th>เกณฑ์ RTO / RPO</th><th>ตัวอย่างระบบในมหาวิทยาลัย</th></tr></thead><tbody><tr><td><strong>Tier 1 (Mission-Critical)</strong></td><td>ระบบหัวใจหลัก หากล่มจะกระทบต่อภารกิจทันทีและสร้างความเสียหายร้ายแรงต่อชื่อเสียง/การเงิน/ชีวิต</td><td>RTO < 2 ชั่วโมง<br>RPO < 15 นาที</td><td>• ระบบ Active Directory / Central IdP<br>• ระบบลงทะเบียนเรียน (REG System)<br>• Core Firewall และ Gateway</td></tr><tr><td><strong>Tier 2 (Business-Critical)</strong></td><td>ระบบสำคัญ หากล่มจะกระทบต่อการปฏิบัติงานหลัก แต่มีกระบวนการทำงานทดแทนชั่วคราวได้</td><td>RTO < 8 ชั่วโมง<br>RPO < 4 ชั่วโมง</td><td>• ระบบการเงินและบัญชี (ERP)<br>• ระบบบริหารจัดการการเรียนการสอน (LMS)<br>• ระบบออกใบเสร็จรับเงิน</td></tr><tr><td><strong>Tier 3 (Important)</strong></td><td>ระบบสนับสนุนการทำงาน หากล่มจะทำให้เกิดความไม่สะดวก แต่ไม่กระทบต่อพันธกิจหลัก</td><td>RTO < 24 ชั่วโมง<br>RPO < 24 ชั่วโมง</td><td>• เว็บไซต์ประชาสัมพันธ์มหาวิทยาลัย<br>• ระบบสืบค้นห้องสมุด<br>• ระบบประเมินอาจารย์ผู้สอน</td></tr><tr><td><strong>Tier 4 (Non-Critical)</strong></td><td>ระบบทั่วไปที่หยุดทำงานได้เป็นเวลาหลายวันโดยไม่กระทบต่อผู้ใช้งานส่วนใหญ่</td><td>RTO < 72 ชั่วโมง<br>RPO < 7 วัน</td><td>• ระบบจองห้องประชุมภายใน<br>• เว็บไซต์ชมรมนักศึกษา<br>• ระบบทดสอบการพัฒนา (Dev/Test Environment)</td></tr></tbody></table></div>
@@ -1436,25 +1600,25 @@
 <h4 class="content-heading" id="sec-นิยามและเกณฑ์การพิจารณาในแต่ละระดับชั้น-214">นิยามและเกณฑ์การพิจารณาในแต่ละระดับชั้น:</h4>
 <ol class="content-list ordered">
 <li><strong>Restricted / Highly Confidential (ข้อมูลลับที่สุด / ข้อมูลจำกัดสิทธิ์สูงสุด):</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li><em>คำนิยาม:</em> ข้อมูลที่มีความอ่อนไหวขั้นสูงสุด ซึ่งหากถูกเปิดเผย ถูกดัดแปลง หรือสูญหาย จะก่อให้เกิดความเสียหายขั้นหายนะต่อองค์กร เสี่ยงต่อการถูกดำเนินคดีอาญา หรือทำให้องค์กรหยุดชะงักอย่างรุนแรง</li>
 <li><em>ตัวอย่าง:</em> รหัสผ่าน Master Key, Private Key ของ SSL/TLS Certificate, ข้อมูลไฟล์ข้อสอบระดับชาติก่อนวันสอบ, ซอร์สโค้ดของระบบหลัก, ข้อมูลสุขภาพอ่อนไหว (Sensitive Personal Data ตาม PDPA ม.26 เช่น ประวัติโรคประจำตัว ผลตรวจเลือด พันธุกรรม)</li>
 </ul>
 </li>
 <li><strong>Confidential (ข้อมูลความลับ):</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li><em>คำนิยาม:</em> ข้อมูลสำคัญที่ไม่ใช่ข้อมูลสาธารณะ ซึ่งหากรั่วไหลจะสร้างความเสียหายต่อชื่อเสียง การเงิน หรือเป็นการละเมิดกฎหมายคุ้มครองข้อมูลส่วนบุคคล</li>
 <li><em>ตัวอย่าง:</em> ข้อมูลส่วนบุคคลของนักศึกษาและบุคลากร (ชื่อ, เลขบัตรประชาชน, เบอร์โทรศัพท์, ผลการเรียน), ข้อมูลรายละเอียดบัญชีธนาคารและเงินเดือน, รายงานข้อบกพร่องการตรวจสอบความปลอดภัยภายใน</li>
 </ul>
 </li>
 <li><strong>Internal / Official Use Only (ข้อมูลใช้งานภายในองค์กร):</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li><em>คำนิยาม:</em> ข้อมูลที่ใช้สำหรับการปฏิบัติงานตามปกติของบุคลากรภายในองค์กร ไม่ได้เป็นความลับร้ายแรง แต่ไม่อนุญาตให้เปิดเผยแก่บุคคลภายนอกโดยไม่ได้รับอนุญาต</li>
 <li><em>ตัวอย่าง:</em> คู่มือขั้นตอนการปฏิบัติงานภายใน (SOPs), ผังโครงสร้างเครือข่ายภายใน (Network Topology), นโยบายการบริหารงานภายใน, รายงานการประชุมประจำสัปดาห์</li>
 </ul>
 </li>
 <li><strong>Public (ข้อมูลสาธารณะ):</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li><em>คำนิยาม:</em> ข้อมูลที่ได้รับอนุมัติให้เผยแพร่สู่บุคคลภายนอกและสาธารณชนได้อย่างเปิดเผย การเปิดเผยข้อมูลนี้ไม่ส่งผลเสียต่อชื่อเสียงหรือความมั่นคงปลอดภัยขององค์กร</li>
 <li><em>ตัวอย่าง:</em> ข่าวประชาสัมพันธ์ของมหาวิทยาลัย, คู่มือหลักสูตรการศึกษา, ปฏิทินการศึกษา, ข้อมูลค่าธรรมเนียมการศึกษาที่ประกาศอย่างเป็นทางการ</li>
 </ul>
@@ -1464,9 +1628,9 @@
 <h3 class="content-heading" id="sec-2-2-วงจรชีวิตข้อมูล-8-ขั้นตอนและ-3-สภาวะของข้อมูล-data-lifecycle-data-states-231">2.2 วงจรชีวิตข้อมูล 8 ขั้นตอนและ 3 สภาวะของข้อมูล (Data Lifecycle & Data States)</h3>
 <p class="content-p">ข้อมูลไม่ใช่สิ่งที่มีอยู่หยุดนิ่ง แต่เคลื่อนย้ายและเปลี่ยนสภาพตลอดเวลา Lead Implementer ต้องออกแบบมาตรการควบคุมความปลอดภัยให้ครอบคลุม <strong>3 สภาวะของข้อมูล (The Three States of Data)</strong>:</p>
 <ol class="content-list ordered">
-<li><strong>Data at Rest (ข้อมูลขณะจัดเก็บ):</strong> ข้อมูลที่ถูกบันทึกลงในสื่อจัดเก็บข้อมูล เช่น Database, Hard Disk, SAN, S3 Bucket <code class="math-tex">\rightarrow</code> ป้องกันด้วยการควบคุมการเข้าถึงและการเข้ารหัส (AES-256, BitLocker, Transparent Data Encryption)</li>
-<li><strong>Data in Transit / Motion (ข้อมูลขณะเคลื่อนย้าย):</strong> ข้อมูลที่กำลังเดินทางผ่านเครือข่าย ทั้ง LAN, WAN, และ Internet <code class="math-tex">\rightarrow</code> ป้องกันด้วยโปรโตคอลการสื่อสารที่ปลอดภัย (TLS 1.3, IPsec, SFTP)</li>
-<li><strong>Data in Use (ข้อมูลขณะกำลังประมวลผล):</strong> ข้อมูลที่ถูกโหลดขึ้นหน่วยความจำหลัก (RAM, CPU Cache, Registers) เพื่อประมวลผล <code class="math-tex">\rightarrow</code> ป้องกันด้วยการจัดการหน่วยความจำปลอดภัย, Least Privilege และเทคโนโลยี <strong>Confidential Computing</strong> (Hardware-based Enclaves เช่น Intel SGX, AMD SEV)</li>
+<li><strong>Data at Rest (ข้อมูลขณะจัดเก็บ):</strong> ข้อมูลที่ถูกบันทึกลงในสื่อจัดเก็บข้อมูล เช่น Database, Hard Disk, SAN, S3 Bucket <span class="flow-arrow">&rarr;</span> ป้องกันด้วยการควบคุมการเข้าถึงและการเข้ารหัส (AES-256, BitLocker, Transparent Data Encryption)</li>
+<li><strong>Data in Transit / Motion (ข้อมูลขณะเคลื่อนย้าย):</strong> ข้อมูลที่กำลังเดินทางผ่านเครือข่าย ทั้ง LAN, WAN, และ Internet <span class="flow-arrow">&rarr;</span> ป้องกันด้วยโปรโตคอลการสื่อสารที่ปลอดภัย (TLS 1.3, IPsec, SFTP)</li>
+<li><strong>Data in Use (ข้อมูลขณะกำลังประมวลผล):</strong> ข้อมูลที่ถูกโหลดขึ้นหน่วยความจำหลัก (RAM, CPU Cache, Registers) เพื่อประมวลผล <span class="flow-arrow">&rarr;</span> ป้องกันด้วยการจัดการหน่วยความจำปลอดภัย, Least Privilege และเทคโนโลยี <strong>Confidential Computing</strong> (Hardware-based Enclaves เช่น Intel SGX, AMD SEV)</li>
 </ol>
 <h4 class="content-heading" id="sec-วงจรชีวิตข้อมูล-8-ขั้นตอน-the-8-phase-data-lifecycle-239">วงจรชีวิตข้อมูล 8 ขั้นตอน (The 8-Phase Data Lifecycle):</h4>
 
@@ -1542,7 +1706,7 @@
 <p class="content-p">ตารางมาตรฐานที่กำหนดแนวทางปฏิบัติที่เป็นรูปธรรมสำหรับข้อมูลในแต่ละระดับชั้นความลับ:</p>
 <div class="table-container"><table class="content-table"><thead><tr><th>หัวข้อการควบคุม</th><th>🟢 Public (สาธารณะ)</th><th>🟡 Internal (ใช้งานภายใน)</th><th>🟠 Confidential (ความลับ)</th><th>🔴 Restricted (ลับที่สุด)</th></tr></thead><tbody><tr><td><strong>การติดป้ายกำกับ (Labeling)</strong></td><td>ไม่จำเป็นต้องติดป้าย</td><td>ระบุ <em>"Internal Use Only"</em> ที่หัว/ท้ายกระดาษ</td><td>ระบุ Watermark <em>"CONFIDENTIAL"</em> บนเอกสาร และแท็ก Metadata ในไฟล์</td><td>ระบุ <em>"RESTRICTED - DO NOT COPY"</em> พร้อมเลข Serial กำกับรายฉบับ</td></tr><tr><td><strong>การควบคุมการเข้าถึง (Access Control)</strong></td><td>ทุกคนเข้าถึงได้ (Anonymous)</td><td>บุคลากรและนักศึกษาที่มีบัญชีของมหาวิทยาลัย</td><td>เฉพาะผู้ที่มีหน้าที่เกี่ยวข้องโดยตรง (Need-to-Know) ผ่าน RBAC</td><td>ต้องได้รับการอนุมัติเป็นลายลักษณ์อักษรจาก Asset Owner + บังคับใช้ MFA</td></tr><tr><td><strong>การเข้ารหัสเมื่อจัดเก็บ (At Rest)</strong></td><td>ไม่บังคับ</td><td>เข้ารหัสระดับอุปกรณ์ (BitLocker / FileVault)</td><td>เข้ารหัสระดับฐานข้อมูลและไฟล์ (AES-256)</td><td>เข้ารหัสแบบ Hardware Security Module (HSM) / Dedicated KMS Key</td></tr><tr><td><strong>การส่งผ่านข้อมูล (In Transit)</strong></td><td>HTTP / HTTPS ทั่วไป</td><td>HTTPS / TLS 1.2 ขึ้นไป</td><td>บังคับใช้ TLS 1.3 หรือ SFTP เข้ารหัสไฟล์ก่อนส่ง</td><td>บังคับใช้ End-to-End Encryption + Secure Dedicated Channel ห้ามส่งผ่านอีเมล</td></tr><tr><td><strong>การใช้อุปกรณ์พกพา (USB / BYOD)</strong></td><td>อนุญาต</td><td>อนุญาตเฉพาะอุปกรณ์ที่ลงทะเบียน MDM</td><td>ไม่อนุญาตให้คัดลอกลง Flash Drive หากไม่เข้ารหัส</td><td><strong>ห้ามคัดลอกลงอุปกรณ์พกพาโดยเด็ดขาด (Block USB Port ผ่าน DLP)</strong></td></tr><tr><td><strong>ระยะเวลาจัดเก็บ (Retention)</strong></td><td>ตามความเหมาะสมของการประชาสัมพันธ์</td><td>ตามอายุโครงการ หรือ 1–3 ปี</td><td>ตามที่กฎหมายกำหนด (เช่น ข้อมูลบัญชี 5–10 ปี, Log 90 วัน)</td><td>เก็บเท่าที่จำเป็น เมื่อหมดหน้าที่ต้องทำลายทันที</td></tr><tr><td><strong>วิธีกำจัด/ทำลาย (Disposal)</strong></td><td>ทิ้งถังขยะรีไซเคิลปกติ / ลบไฟล์ตามปกติ</td><td>ฉีกทำลายด้วยเครื่องทำลายเอกสาร / ลบไฟล์ปกติ</td><td>ลบข้อมูลแบบ Secure Erase (DoD 5220.22-M) / เผาทำลายเอกสาร</td><td><strong>ทำลายทางกายภาพ (Degaussing / Disintegration Shredding) ตาม NIST 800-88</strong></td></tr></tbody></table></div>
 <h4 class="content-heading" id="sec-การบังคับใช้กฎเกณฑ์ด้วยเทคโนโลยี-273">การบังคับใช้กฎเกณฑ์ด้วยเทคโนโลยี:</h4>
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>Data Loss Prevention (DLP):</strong> ระบบตรวจจับข้อมูลรั่วไหลที่ติดตั้งบนเครื่องปลายทาง (Endpoint DLP) และเครือข่าย (Network DLP) เพื่อดักจับและบล็อกการอัปโหลดหรือคัดลอกไฟล์ที่มีข้อมูลบัตรประชาชนหรือเลขบัตรเครดิตออกนอกองค์กร</li>
 <li><strong>Data Classification Tooling (เช่น Microsoft Purview / Titus):</strong> เครื่องมือที่ช่วยให้ผู้ใช้งานคลิกเลือกป้ายกำกับ (Sensitivity Labels) บนโปรแกรม MS Word, Excel, Email ซึ่งระบบจะทำการเข้ารหัสไฟล์และแทรก Visual Watermark ให้อัตโนมัติ</li>
 </ul>
@@ -1643,7 +1807,7 @@
 </div>
 
 <h4 class="content-heading" id="sec-ความแตกต่างระหว่าง-magnetic-hdd-กับ-flash-ssd-304">ความแตกต่างระหว่าง Magnetic HDD กับ Flash SSD:</h4>
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>Magnetic Hard Disk (จานแม่เหล็ก):</strong> สามารถใช้วิธี <strong>Clear</strong> โดยการเขียนทับ (Overwriting ด้วยเลข 0 หรือสุ่มบิต) หรือใช้วิธี <strong>Purge</strong> ด้วยการใช้เครื่องลบล้างสนามแม่เหล็กกำลังสูง (<strong>Degausser</strong>) ซึ่งจะทำลายทั้งข้อมูลและทำลาย Servomark ของฮาร์ดดิสก์จนใช้ซ้ำไม่ได้</li>
 <li><strong>Solid-State Drives (SSD / NVMe Flash):</strong> เทคโนโลยี SSD มีระบบ <strong>Wear Leveling</strong> และ <strong>Over-Provisioning</strong> ซึ่งซ่อนบล็อกหน่วยความจำบางส่วนไว้ ทำให้การเขียนทับ (Overwriting) ไม่สามารถลบข้อมูลในเซลล์แฟลชได้ครบ 100% วิธี Sanitization ที่ถูกต้องสำหรับ SSD คือ:</li>
 </ul>
@@ -1677,7 +1841,7 @@
 │ ผู้แทนผู้ทำลาย:   ................................. (นายสมชาย ขยันทำ - Vendor)│
 └────────────────────────────────────────────────────────────────────────┘</code></pre>
 </div>
-        
+
 <hr class="section-divider">
 <h2 class="content-heading" id="sec-ส่วนที่-3-กรณีศึกษาเชิงประยุกต์-มหาวิทยาลัยดิจิทัลสมมติ-core-case-study-337">ส่วนที่ 3: กรณีศึกษาเชิงประยุกต์ "มหาวิทยาลัยดิจิทัลสมมติ" (Core Case Study)</h2>
 <h3 class="content-heading" id="sec-3-1-ทะเบียนสินทรัพย์สารสนเทศ-20-รายการหลัก-asset-register-339">3.1 ทะเบียนสินทรัพย์สารสนเทศ 20 รายการหลัก (Asset Register)</h3>
@@ -1792,11 +1956,11 @@
 
 <h4 class="content-heading" id="sec-พจนานุกรมกระแสข้อมูล-data-dictionary-threat-surface-analysis-430">พจนานุกรมกระแสข้อมูล (Data Dictionary & Threat Surface Analysis):</h4>
 <ol class="content-list ordered">
-<li><strong>Flow 1 (User to WAF):</strong> ข้อมูลประวัตินักศึกษาและรหัสผ่านล็อกอิน วิ่งผ่านเครือข่ายอินเทอร์เน็ตสาธารณะ <code class="math-tex">\rightarrow</code> <strong>ภัยคุกคาม:</strong> Man-in-the-Middle (MitM) ดักจับรหัสผ่าน <code class="math-tex">\rightarrow</code> <strong>มาตรการควบคุม:</strong> บังคับใช้ TLS 1.3, Strict-Transport-Security (HSTS), และตรวจจับ Web Attacks ผ่าน WAF</li>
-<li><strong>Flow 2 (WAF to App Server):</strong> ข้อมูลที่ผ่านการกรองแล้วส่งต่อไปยัง Web Application Server ในเครือข่าย DMZ <code class="math-tex">\rightarrow</code> <strong>มาตรการควบคุม:</strong> Re-encrypt ด้วย TLS ภายใน และแยก VLAN ชัดเจน</li>
-<li><strong>Flow 3 (App Server to Database):</strong> คำสั่ง SQL คิวรีและบันทึกข้อมูลผลการเรียน <code class="math-tex">\rightarrow</code> <strong>ภัยคุกคาม:</strong> SQL Injection หรือการดักจับ Connection ภายใน <code class="math-tex">\rightarrow</code> <strong>มาตรการควบคุม:</strong> Parameterized Query, เข้ารหัส Native Network Encryption (Oracle NNE) และจำกัดสิทธิ์ฐานข้อมูลผ่าน Least Privilege</li>
-<li><strong>Flow 4 (App Server to Payment Gateway):</strong> ข้อมูลยอดเงินค่าลงทะเบียนและ Transaction Token ข้ามไปยังระบบธนาคาร <code class="math-tex">\rightarrow</code> <strong>มาตรการควบคุม:</strong> REST API ผ่าน HTTPS ที่ลงนามด้วย API Secret Key และ Mutual TLS (mTLS)</li>
-<li><strong>Flow 5 (Database to Backup Storage):</strong> ข้อมูล Snapshot สำรองรายวัน <code class="math-tex">\rightarrow</code> <strong>ภัยคุกคาม:</strong> แรนซัมแวร์เจาะเข้ามาเข้ารหัสไฟล์สำรอง <code class="math-tex">\rightarrow</code> <strong>มาตรการควบคุม:</strong> สำรองข้อมูลแบบ Immutable WORM Storage ที่แยกบัญชีการดูแล (Air-gapped / Isolated VLAN)</li>
+<li><strong>Flow 1 (User to WAF):</strong> ข้อมูลประวัตินักศึกษาและรหัสผ่านล็อกอิน วิ่งผ่านเครือข่ายอินเทอร์เน็ตสาธารณะ <span class="flow-arrow">&rarr;</span> <strong>ภัยคุกคาม:</strong> Man-in-the-Middle (MitM) ดักจับรหัสผ่าน <span class="flow-arrow">&rarr;</span> <strong>มาตรการควบคุม:</strong> บังคับใช้ TLS 1.3, Strict-Transport-Security (HSTS), และตรวจจับ Web Attacks ผ่าน WAF</li>
+<li><strong>Flow 2 (WAF to App Server):</strong> ข้อมูลที่ผ่านการกรองแล้วส่งต่อไปยัง Web Application Server ในเครือข่าย DMZ <span class="flow-arrow">&rarr;</span> <strong>มาตรการควบคุม:</strong> Re-encrypt ด้วย TLS ภายใน และแยก VLAN ชัดเจน</li>
+<li><strong>Flow 3 (App Server to Database):</strong> คำสั่ง SQL คิวรีและบันทึกข้อมูลผลการเรียน <span class="flow-arrow">&rarr;</span> <strong>ภัยคุกคาม:</strong> SQL Injection หรือการดักจับ Connection ภายใน <span class="flow-arrow">&rarr;</span> <strong>มาตรการควบคุม:</strong> Parameterized Query, เข้ารหัส Native Network Encryption (Oracle NNE) และจำกัดสิทธิ์ฐานข้อมูลผ่าน Least Privilege</li>
+<li><strong>Flow 4 (App Server to Payment Gateway):</strong> ข้อมูลยอดเงินค่าลงทะเบียนและ Transaction Token ข้ามไปยังระบบธนาคาร <span class="flow-arrow">&rarr;</span> <strong>มาตรการควบคุม:</strong> REST API ผ่าน HTTPS ที่ลงนามด้วย API Secret Key และ Mutual TLS (mTLS)</li>
+<li><strong>Flow 5 (Database to Backup Storage):</strong> ข้อมูล Snapshot สำรองรายวัน <span class="flow-arrow">&rarr;</span> <strong>ภัยคุกคาม:</strong> แรนซัมแวร์เจาะเข้ามาเข้ารหัสไฟล์สำรอง <span class="flow-arrow">&rarr;</span> <strong>มาตรการควบคุม:</strong> สำรองข้อมูลแบบ Immutable WORM Storage ที่แยกบัญชีการดูแล (Air-gapped / Isolated VLAN)</li>
 </ol>
 <hr class="section-divider">
 <h2 class="content-heading" id="sec-ส่วนที่-4-มุมมองและการตรวจสอบของ-lead-auditor-audit-of-asset-data-management-439">ส่วนที่ 4: มุมมองและการตรวจสอบของ Lead Auditor (Audit of Asset & Data Management)</h2>
@@ -1915,7 +2079,7 @@
 <hr class="section-divider">
 <h2 class="content-heading" id="sec-กิจกรรมเชิงประยุกต์และบทบาทสมมติในชั้นเรียน-active-learning-simulation-567">กิจกรรมเชิงประยุกต์และบทบาทสมมติในชั้นเรียน (Active Learning Simulation)</h2>
 <h3 class="content-heading" id="sec-กิจกรรม-the-shadow-it-research-data-leak-dilemma-ข้อพิพาทเซิร์ฟเวอร์เถื่อนและข้อมูลวิจัยรั่วไหล-569">กิจกรรม: "The Shadow IT & Research Data Leak Dilemma" (ข้อพิพาทเซิร์ฟเวอร์เถื่อนและข้อมูลวิจัยรั่วไหล)</h3>
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>ระยะเวลา:</strong> 15–20 นาที</li>
 <li><strong>สถานการณ์สมมติ:</strong> คณะแพทยศาสตร์ของมหาวิทยาลัยได้รับทุนวิจัยพัฒนาระบบ AI วินิจฉัยโรคมะเร็ง ทีมวิจัยของอาจารย์แพทย์ต้องการความรวดเร็วในการประมวลผล จึงได้จัดซื้อเครื่อง Server GPU มูลค่า 800,000 บาทมาติดตั้งใต้โต๊ะทำงานในห้องแล็บ โดยไม่ได้แจ้งสำนักไอที (Shadow IT) และได้ทำการดาวน์โหลดประวัติการรักษาและผลตรวจ DNA ของผู้ป่วย 5,000 ราย มาเก็บไว้บนเซิร์ฟเวอร์นี้โดยไม่ได้เข้ารหัส ต่อมาพบว่าเซิร์ฟเวอร์ดังกล่าวถูกเชื่อมต่ออินเทอร์เน็ตผ่านเราเตอร์ 5G ส่วนตัวเพื่อให้อาจารย์ล็อกอินจากที่บ้านได้</li>
 <li><strong>การแบ่งกลุ่มบทบาทในห้องเรียน (5 กลุ่ม):</strong></li>
@@ -1928,7 +2092,7 @@
 <li><strong>กลุ่ม Lead Auditor (ผู้สังเกตการณ์):</strong> ทำหน้าที่ซักค้านว่า <em>"มีหลักฐานความยินยอม (Consent) จากผู้ป่วยหรือไม่? และทำไมระบบตรวจจับของไอทีจึงปล่อยให้มี Shadow IT อยู่นานถึง 4 เดือน?"</em></li>
 </ol>
 <h4 class="content-heading" id="sec-รูบริกการประเมินผลกิจกรรม-simulation-evaluation-rubric-579">รูบริกการประเมินผลกิจกรรม (Simulation Evaluation Rubric):</h4>
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>ความถูกต้องตามมาตรฐานและกฎหมาย (40%):</strong> อ้างอิงข้อกำหนด ISO 27001 และ PDPA มาตรา 26 ได้ถูกต้อง</li>
 <li><strong>การให้เหตุผลและการเจรจาต่อรอง (30%):</strong> สามารถนำเสนอทางออกเชิงเทคนิคที่สมดุลระหว่างความปลอดภัยและความคล่องตัวทางธุรกิจ (Security vs Business Agility)</li>
 <li><strong>การมีส่วนร่วมและการทำงานเป็นทีม (30%):</strong> สมาชิกในกลุ่มมีบทบาทร่วมในการตอบคำถามและซักค้านอย่างสร้างสรรค์</li>
@@ -1953,30 +2117,30 @@
     </div>
   </div>
 </div>
-        
+
 <hr class="section-divider">
 <h2 class="content-heading" id="sec-แบบฝึกหัดและการบ้านประจำบทที่-6-611">แบบฝึกหัดและการบ้านประจำบทที่ 6</h2>
 <p class="content-p">เพื่อเป็นส่วนหนึ่งของการจัดทำแฟ้มสะสมงาน <strong>Cybersecurity Audit Portfolio</strong> ให้นักศึกษาจัดทำเอกสารการบริหารสินทรัพย์และการจำแนกข้อมูลสำหรับ <strong>“มหาวิทยาลัยดิจิทัลสมมติ”</strong> (หรือหน่วยงานที่ได้รับอนุมัติ) ประกอบด้วย 4 ชิ้นงานสำคัญ:</p>
 <ol class="content-list ordered">
 <li><strong>ทะเบียนสินทรัพย์สารสนเทศ (Asset Register) ไม่น้อยกว่า 20 รายการ:</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li>ครอบคลุมประเภทสินทรัพย์อย่างน้อย 6 หมวด (Hardware, Software, Information, Network, Cloud, Facility)</li>
 <li>ระบุข้อมูลครบถ้วนทั้ง 11 ฟิลด์ (Asset ID, Name, Description, Owner, Custodian, Location, Dependency, Criticality Tier, Data Classification, Support Status, Backup Requirement)</li>
 </ul>
 </li>
 <li><strong>เมทริกซ์การจำแนกประเภทข้อมูล (Data Classification Matrix) ไม่น้อยกว่า 10 ชุดข้อมูล:</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li>ครอบคลุมทั้ง 4 ระดับชั้น (Public, Internal, Confidential, Restricted)</li>
 <li>ระบุเจ้าของข้อมูล ฐานกฎหมาย (PDPA/Cyber Act) รูปแบบการเข้ารหัส และสิทธิ์การเข้าถึง</li>
 </ul>
 </li>
 <li><strong>แผนภาพกระแสข้อมูล (Data Flow Diagram - DFD) สำหรับระบบสำคัญ 1 ระบบ:</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li>จัดทำผัง DFD Level 1 สำหรับระบบลงทะเบียน หรือระบบการเงิน ที่แสดงการเคลื่อนที่ของข้อมูล Trust Boundaries และมาตรการรักษาความปลอดภัยในแต่ละจุดเชื่อมต่อ</li>
 </ul>
 </li>
 <li><strong>ข้อกำหนดกฎเกณฑ์การจัดการข้อมูล (Data Handling Policy Summary):</strong>
-<ul class="content-list ">
+<ul class="content-list">
 <li>สรุปข้อกำหนดการจัดการข้อมูลในแต่ละระดับชั้น ครอบคลุม Labeling, Access Control, Encryption, Transmission, Retention และ Disposal</li>
 </ul>
 </li>
@@ -1985,52 +2149,52 @@
 <h2 class="content-heading" id="sec-คำถามทบทวนท้ายบท-review-questions-answers-628">คำถามทบทวนท้ายบท (Review Questions & Answers)</h2>
 <ol class="content-list ordered">
 <li><strong>คำถาม:</strong> จงอธิบายความแตกต่างที่สำคัญที่สุดระหว่างบทบาทของ Asset Owner และ Asset Custodian พร้อมยกตัวอย่าง
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> <strong>Asset Owner</strong> คือผู้บริหารระดับสายงานธุรกิจผู้มีอำนาจตัดสินใจ มีหน้าที่กำหนดระดับชั้นความลับของข้อมูล อนุมัติสิทธิ์การเข้าถึง และอนุมัติการทำลายข้อมูล (เช่น ผอ.กองบริการการศึกษา) ส่วน <strong>Asset Custodian</strong> คือผู้ดูแลรักษาเชิงเทคนิค (ฝ่ายไอที) มีหน้าที่ปฏิบัติตามคำสั่งของ Owner เช่น ติดตั้งระบบ ปรับแต่งสิทธิ์การเข้าถึง สำรองข้อมูล และลงมือทำลายข้อมูลอย่างปลอดภัย (เช่น Lead DBA หรือ System Admin)</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> หากระบบลงทะเบียนเรียนมีค่า MTD = 12 ชั่วโมง และผู้บริหารกำหนดให้ตั้งค่า RTO = 16 ชั่วโมง การตั้งค่านี้ถูกต้องตามหลักความต่อเนื่องทางธุรกิจหรือไม่ เพราะเหตุใด?
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> <strong>ไม่ถูกต้องอย่างยิ่ง</strong> เนื่องจากตามหลักการ BIA ค่า RTO ต้องน้อยกว่า MTD เสมอ (<code class="math-tex">RTO < MTD</code>) หาก RTO (เวลาที่คาดว่าจะกู้ระบบได้) เท่ากับ 16 ชั่วโมง แต่ MTD (เวลาสูงสุดที่องค์กรทนรับได้) เท่ากับ 12 ชั่วโมง หมายความว่าองค์กรจะต้องทนระบบล่มนานเกินกว่าขีดจำกัดที่ยอมรับได้ไปถึง 4 ชั่วโมง ซึ่งจะทำให้เกิดความเสียหายขั้นหายนะต่อพันธกิจขององค์กร</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> จงอธิบายความหมายของ Single Point of Failure (SPOF) และยกตัวอย่าง Human SPOF ในฝ่ายไอที
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> SPOF คือองค์ประกอบใด ๆ ในระบบที่หากหยุดทำงานเพียงจุดเดียว จะทำให้ระบบทั้งหมดล้มเหลวทันที ตัวอย่าง <strong>Human SPOF</strong> คือ การที่มี Database Administrator เพียงคนเดียวที่รู้ Master Password ของฐานข้อมูลหลัก และรู้วิธีการกู้คืนระบบ หากบุคคลนี้ประสบอุบัติเหตุ ลาออกกะทันหัน หรือไม่สามารถติดต่อได้ องค์กรจะไม่สามารถกู้คืนระบบได้เลย</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> ข้อมูลผลการตรวจเลือดและประวัติโรคประจำตัวของนักศึกษา จัดอยู่ในระดับชั้นข้อมูลใดตามเกณฑ์ 4 ระดับ และมีฐานกฎหมายใดรองรับ?
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> จัดอยู่ในระดับ <strong>Restricted (ข้อมูลลับที่สุด / ข้อมูลจำกัดสิทธิ์สูงสุด)</strong> เนื่องจากเป็น <strong>ข้อมูลส่วนบุคคลอ่อนไหว (Sensitive Personal Data)</strong> ตามมาตรา 26 แห่ง พ.ร.บ.คุ้มครองข้อมูลส่วนบุคคล พ.ศ. 2562 (PDPA) ซึ่งหากรั่วไหลจะกระทบต่อสิทธิเสรีภาพและสร้างความเสียหายร้ายแรงต่อเจ้าของข้อมูล มีโทษทางอาญาและโทษปรับสูงสุดตามกฎหมาย</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> เหตุใดการสั่ง Quick Format หรือการเขียนทับข้อมูลธรรมดา (Overwriting) บน Flash SSD จึงไม่สามารถทำลายข้อมูลได้อย่างปลอดภัย 100%?
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> เนื่องจากไดรฟ์ SSD มีคอนโทรลเลอร์ที่ควบคุมการทำงานของเทคโนโลยี <strong>Wear Leveling</strong> และ <strong>Over-Provisioning</strong> ซึ่งคอยกระจายการเขียนข้อมูลเพื่อยืดอายุเซลล์แฟลช และมีพื้นที่บล็อกสำรองที่ซ่อนอยู่จากระบบปฏิบัติการ ทำให้การเขียนทับเชิงตรรกะไม่สามารถเข้าถึงเซลล์ข้อมูลที่ถูกเก็บซ่อนไว้ได้ การทำลายที่ปลอดภัยสำหรับ SSD จึงต้องใช้คำสั่งเฟิร์มแวร์ Cryptographic Erase หรือการบดทำลายทางกายภาพ (Shredding) ให้ชิ้นส่วนเล็กกว่า 2 มม.</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> ตามมาตรฐาน NIST SP 800-88 Rev. 1 ระดับการทำลายข้อมูล "Purge" แตกต่างจาก "Clear" อย่างไร?
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> <strong>Clear</strong> คือการลบล้างเชิงตรรกะด้วยการเขียนทับข้อมูล (Overwrite) ด้วยเครื่องมือซอฟต์แวร์ทั่วไป ซึ่งสามารถป้องกันการกู้ข้อมูลด้วยเครื่องมือกู้ข้อมูลพื้นฐานได้ และสื่อบันทึกยังนำกลับมาใช้ใหม่ได้ ส่วน <strong>Purge</strong> คือการล้างข้อมูลระดับลึก เช่น การใช้คำสั่ง Secure Cryptographic Erase ของไดรฟ์ หรือการใช้เครื่อง Degaussing ลบล้างสนามแม่เหล็ก ซึ่งสามารถป้องกันการกู้ข้อมูลในห้องปฏิบัติการนิติวิทยาศาสตร์ระดับสูง (Advanced Laboratory Techniques) ได้อย่างสิ้นเชิง</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> จงระบุ 3 สภาวะของข้อมูล (The Three States of Data) พร้อมระบุมาตรการควบคุมความปลอดภัยหลักของแต่ละสภาวะ
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> (1) <strong>Data at Rest:</strong> ควบคุมด้วย Access Control และการเข้ารหัส Storage/Database (AES-256) (2) <strong>Data in Transit:</strong> ควบคุมด้วยโปรโตคอลเครือข่ายความปลอดภัยสูง (TLS 1.3, SFTP, IPsec) (3) <strong>Data in Use:</strong> ควบคุมด้วยการจำกัดสิทธิ์ Least Privilege ใน RAM และเทคโนโลยี Confidential Computing (Hardware Enclaves)</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> ในมุมมองของ Lead Auditor การสแกนพอร์ตเครือข่ายแล้วพบ IP Address เปิดให้บริการอยู่แต่ไม่มีชื่อใน Asset Register มีนัยสำคัญอย่างไร?
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> จัดเป็นข้อค้นพบประเภท <strong>Shadow IT</strong> หรือความไม่สมบูรณ์ของทะเบียนสินทรัพย์ ซึ่งสะท้อนว่าระบบควบคุมการเปลี่ยนแปลง (Change Management) ล้มเหลว อุปกรณ์ดังกล่าวอาจไม่ได้รับการอัปเดตแพตช์ความปลอดภัย ไม่ได้รับการสำรองข้อมูล และอาจกลายเป็นช่องทางให้แฮกเกอร์ใช้เจาะเข้าสู่เครือข่ายภายในได้ จัดเป็นข้อบกพร่อง (Non-conformity) ต่อนิยามการควบคุมตาม ISO 27001 Control A.5.9</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> ใบรับรอง Certificate of Destruction (CoD) ต้องประกอบด้วยข้อมูลสำคัญอะไรบ้างเพื่อใช้เป็นหลักฐานยืนยันต่อ Lead Auditor?
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> ต้องระบุ: (1) หมายเลขใบรับรองและวันที่ทำลาย (2) รายละเอียดสื่อบันทึก เช่น ยี่ห้อ รุ่น และ Serial Number ทุกชิ้น (3) ชื่อหน่วยงานเจ้าของสินทรัพย์ (4) ชื่อบริษัทผู้รับจ้างทำลาย (5) วิธีการทำลายที่ใช้ตามมาตรฐาน NIST 800-88 (Clear/Purge/Destroy) (6) ลายมือชื่อของพยานผู้แทนองค์กรและผู้แทนผู้ทำลาย</li>
 </ul>
 </li>
 <li><strong>คำถาม:</strong> ข้อมูลจราจรทางคอมพิวเตอร์ (Log Files) ต้องจัดเก็บรักษาไว้อย่างน้อยกี่วันตามกฎหมายไทย และจัดอยู่ในระดับชั้นความลับใด?
-<ul class="content-list ">
+<ul class="content-list">
 <li><strong>แนวคำตอบ:</strong> ต้องจัดเก็บรักษาไว้ <strong>ไม่น้อยกว่า 90 วัน</strong> (และพนักงานเจ้าหน้าที่อาจสั่งให้ขยายเวลาได้ถึง 2 ปีในกรณีจำเป็น) ตามมาตรา 26 แห่ง พ.ร.บ.ว่าด้วยการกระทำความผิดเกี่ยวกับคอมพิวเตอร์ พ.ศ. 2550 และที่แก้ไขเพิ่มเติม และจัดอยู่ในระดับ <strong>Confidential</strong> เนื่องจากมีข้อมูล IP Address บันทึกการเชื่อมต่อ และประวัติการเข้าใช้งานของบุคคล ซึ่งต้องควบคุมการเข้าถึงอย่างเคร่งครัด</li>
 </ul>
 </li>
